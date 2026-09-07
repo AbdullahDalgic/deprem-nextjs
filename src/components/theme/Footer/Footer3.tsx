@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SOCIAL } from "@/utils/constants";
+import { EMAIL, SOCIAL } from "@/utils/constants";
 import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
 import { RiGlobalLine, RiShieldCheckLine, RiFileTextLine, RiContactsLine, RiCodeSSlashLine } from "react-icons/ri";
 
@@ -106,8 +106,18 @@ export default function Footer3({ footerClass, logoWhite }: IFooter3) {
               <p className="text-sm md:text-base text-gray-300 dark:text-gray-400 leading-relaxed">
                 Birlikte hareket ederek daha güvenli bir toplum oluşturmayı
                 umuyoruz. Projemiz hakkında daha fazla bilgi almak veya
-                katkıda bulunmak isterseniz, lütfen sosyal medya
-                hesaplarımızı takip edin veya iletişime geçin.
+                katkıda bulunmak isterseniz{" "}
+                <Link href="/iletisim" className="text-primary-400 hover:text-primary-300 font-medium">
+                  iletişim
+                </Link>{" "}
+                sayfamızdan veya{" "}
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="text-primary-400 hover:text-primary-300 font-medium"
+                >
+                  {EMAIL}
+                </a>{" "}
+                adresinden bize ulaşabilirsiniz.
               </p>
             </div>
           </div>

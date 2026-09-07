@@ -5,7 +5,7 @@ import { INews } from "@/utils/interfaces/news";
 import { PiEyesFill } from "react-icons/pi";
 import { FaRegCommentDots } from "react-icons/fa";
 import { IoShareSocialSharp } from "react-icons/io5";
-import { generateImageUrl, generateNewsLink } from "@/utils/helpers/urls";
+import { PUBLISHER } from "@/utils/constants";
 import Image from "next/image";
 
 interface IBoxItem {
@@ -53,6 +53,10 @@ const BoxItem = ({ news }: IBoxItem) => {
           >
             {dayjs(news.created_at).format("HH:mm")}
           </time>
+          <span className="text-gray-300 dark:text-gray-600">•</span>
+          <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
+            {PUBLISHER}
+          </span>
         </div>
         <h3 className="title mb-4">
           <Link

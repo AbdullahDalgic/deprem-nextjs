@@ -15,9 +15,10 @@ import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
 
 export const generateMetadata = async () => {
   return SeoData({
-    title: "İletişim - Deprem Wiki",
+    title: "İletişim",
     description: "Deprem Wiki ile iletişime geçin. Sorularınız, önerileriniz veya destek talepleriniz için bizimle iletişime geçebilirsiniz.",
     url: `${SITE_URL}/iletisim`,
+    robots: true,
   });
 };
 

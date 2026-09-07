@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { RiHomeLine, RiNewspaperLine, RiEarthquakeLine, RiInformationLine, RiAppsLine, RiSearchLine } from "react-icons/ri";
+import { RiHomeLine, RiNewspaperLine, RiEarthquakeLine, RiInformationLine, RiAppsLine, RiSearchLine, RiMailLine } from "react-icons/ri";
 import { IconType } from "react-icons";
 // import ThemeSwitch from "@/components/elements/ThemeSwitch";
 
@@ -43,6 +43,7 @@ export default function Menu({
     { href: "/haberler", label: "Haberler", icon: RiNewspaperLine },
     { href: "/depremler", label: "Depremler", icon: RiEarthquakeLine },
     { href: "/hakkimizda", label: "Hakkımızda", icon: RiInformationLine },
+    { href: "/iletisim", label: "İletişim", icon: RiMailLine },
     { href: "/apps", label: "Uygulamalar", mobileLabel: "Apps", icon: RiAppsLine },
     { href: "/ara", label: "Ara", icon: RiSearchLine },
   ];

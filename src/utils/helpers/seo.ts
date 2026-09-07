@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { API_URL, SITE_URL } from "../constants";
+import { API_URL, PUBLISHER, SITE_URL } from "../constants";
 import { generateAssetsUrl } from "./urls";
 
 interface ISeo {
@@ -28,7 +28,7 @@ export default async function SeoData(data: ISeo) {
     title,
     description = "Türkiye'deki son depremler ve deprem haberleri",
     image = generateAssetsUrl(`/assets/img/logo/logo.png`),
-    author = "Deprem Wiki",
+    author = PUBLISHER,
     url = SITE_URL,
     robots = true,
     preload = [],

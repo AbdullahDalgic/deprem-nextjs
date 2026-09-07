@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/utils/constants";
+import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import Link from "next/link";
 import API from "@/utils/api/apiConfig";
 import dayjs from "dayjs";
@@ -40,6 +40,7 @@ export const generateMetadata = async (props: INewsPage) => {
     image: generateImageUrl(data?.image),
     url: generateNewsLink(data),
     preload: [generateImageUrl(data?.image)],
+    author: PUBLISHER,
   });
 };
 
@@ -94,12 +95,12 @@ export default async function NewsDetail(props: INewsPage) {
     image: [metaImage],
     author: {
       "@type": "Organization",
-      name: "Deprem Wiki",
+      name: PUBLISHER,
       url: SITE_URL,
     },
     publisher: {
       "@type": "Organization",
-      name: "Deprem Wiki",
+      name: PUBLISHER,
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
@@ -163,6 +164,12 @@ export default async function NewsDetail(props: INewsPage) {
                     </h1>
 
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+                      <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
+                        <span className="font-semibold text-gray-900 dark:text-white">
+                          Yayınlayan:
+                        </span>
+                        <span className="font-medium">{PUBLISHER}</span>
+                      </div>
                       <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                         <i className="far fa-calendar-alt text-primary"></i>
                         <time dateTime={data.created_at} className="font-medium">

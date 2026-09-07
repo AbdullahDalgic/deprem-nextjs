@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { generateAssetsUrl, generateSearchLink } from "@/utils/helpers/urls";
 import { APP_LINKS, APP_SOCIALS } from "@/utils/constants/links";
-import { RiHomeLine, RiNewspaperLine, RiEarthquakeLine, RiAppsLine, RiCloseLine, RiSearchLine } from "react-icons/ri";
+import { RiHomeLine, RiNewspaperLine, RiEarthquakeLine, RiAppsLine, RiCloseLine, RiSearchLine, RiInformationLine, RiMailLine } from "react-icons/ri";
 import { FaChrome, FaGooglePlay, FaAppStore, FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
 import { SiMicrosoftedge } from "react-icons/si";
 
@@ -32,6 +32,8 @@ const MobileMenu = ({ handleMobileMenuClose }: IMobileMenu) => {
     { href: "/", label: "Anasayfa", icon: RiHomeLine },
     { href: "/haberler", label: "Haberler", icon: RiNewspaperLine },
     { href: "/depremler", label: "Depremler", icon: RiEarthquakeLine },
+    { href: "/hakkimizda", label: "Hakkımızda", icon: RiInformationLine },
+    { href: "/iletisim", label: "İletişim", icon: RiMailLine },
     { href: "/apps", label: "Uygulamalar", icon: RiAppsLine },
     { href: "/ara", label: "Ara", icon: RiSearchLine },
   ];
