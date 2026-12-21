@@ -1,12 +1,27 @@
+import dayjs from "dayjs";
+import "dayjs/locale/tr";
 import { IEarthquake } from "../interfaces/earthquakes";
 import { generateAssetsUrl, generateImageUrl, generateNewsLink } from "./urls";
 
+const magnitudeText = (earthquake: IEarthquake) =>
+  Number(earthquake?.magnitude ?? 0).toFixed(1);
+
+const depthText = (earthquake: IEarthquake) =>
+  String(Math.round(Number(earthquake?.depth ?? 0) * 10) / 10);
+
+/**
+ * Tarih ve saat başlığı benzersiz yapar: aynı yerde aynı büyüklükte yüzlerce deprem olabiliyor.
+ * Konum Kandilli yazımıyla kalır; aramalar "köy/ilçe + deprem" kalıbında geliyor.
+ */
 export const earthquakeTitle = (earthquake: IEarthquake) => {
-  return `${earthquake?.location} ${earthquake?.magnitude} Büyüklüğünde Deprem`;
+  const date = dayjs(earthquake?.eventDate).locale("tr").format("D MMMM YYYY HH:mm");
+  return `${earthquake?.location} ${magnitudeText(earthquake)} büyüklüğünde deprem (${date})`;
 };
 
+/** Yalnızca veriden çıkan bilgi. */
 export const earthquakeDescription = (earthquake: IEarthquake) => {
-  return `${earthquake?.location} bölgesinde ${earthquake?.magnitude} büyüklüğünde deprem meydana geldi. Deprem hakkında detaylı bilgiyi buradan öğrenebilirsiniz.`;
+  const date = dayjs(earthquake?.eventDate).locale("tr").format("D MMMM YYYY, HH:mm");
+  return `${date} (TSİ): ${earthquake?.location} merkezli ${magnitudeText(earthquake)} büyüklüğünde deprem. Derinlik ${depthText(earthquake)} km. Kaynak: Kandilli Rasathanesi.`;
 };
 
 /** Haberi olan depremde haber görseli (harita kartı), yoksa logo. Küçük depremler için görsel üretilmiyor. */
