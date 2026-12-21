@@ -15,6 +15,7 @@ import {
   absoluteUrl,
   generateEarthquakeLink,
   generateNewsLink,
+  generateProvinceLink,
   generateSearchLink,
   generateImageUrl,
   LOGO_URL,
@@ -213,6 +214,18 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
                           <span className="block font-semibold text-gray-900 dark:text-white">
                             {data.news?.title}
                           </span>
+                        </span>
+                        <i className="fas fa-arrow-right text-primary" aria-hidden="true"></i>
+                      </Link>
+                    )}
+
+                    {data.province && data.region_slug && (
+                      <Link
+                        href={generateProvinceLink(data.region_slug)}
+                        className="flex items-center justify-between gap-4 p-4 mb-6 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary transition-colors"
+                      >
+                        <span className="font-semibold text-gray-900 dark:text-white">
+                          {data.province} son depremler ve bölge özeti
                         </span>
                         <i className="fas fa-arrow-right text-primary" aria-hidden="true"></i>
                       </Link>

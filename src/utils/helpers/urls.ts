@@ -17,7 +17,12 @@ export const generateSearchLink = (term: string = "") => {
   return `/ara?q=${encodedTerm}`;
 };
 
-export const generateImageUrl = (imagePath: string) => {
+export const generateImageUrl = (imagePath?: string | null) => {
+  // Görseli üretilemeyen haber (ör. kart servisi kapalıyken açılan dizi haberi) sayfayı çökertmesin.
+  if (!imagePath) {
+    return generateAssetsUrl("/assets/img/logo/og-default.png");
+  }
+
   if (imagePath.startsWith(API_URL)) {
     return imagePath;
   }
@@ -47,6 +52,9 @@ export const generateEarthquakeLink = (earthquake: IEarthquake) => {
 
   return `/depremler/${folder}/${eventId}`;
 };
+
+/** İl sayfası: /depremler/il/van. */
+export const generateProvinceLink = (slug: string) => `/depremler/il/${slug}`;
 
 export const generateNewsLink = (news: INews) => {
   const folder = dayjs(news?.created_at).format("YYYY-MM-DD");

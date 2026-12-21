@@ -17,4 +17,19 @@ export interface INews {
   created_at: string;
   updated_at: string;
   earthquake?: IEarthquake;
+  /** Deprem dizisinin canlı haberiyse dizi bilgisi (yalnızca haber detayında). */
+  swarm?: INewsSwarm | null;
+}
+
+export interface INewsSwarm {
+  id: number;
+  region_slug: string;
+  is_province?: boolean;
+  type: "swarm" | "aftershock";
+  status: string;
+  count: number;
+  max_magnitude: number;
+  started_at: string;
+  last_event_at: string;
+  closed_at: string | null;
 }

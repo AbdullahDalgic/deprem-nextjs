@@ -1,3 +1,4 @@
+import Link from "next/link";
 import API from "@/utils/api/apiConfig";
 import EarthquakeTable from "@/components/elements/EarthquakeTable";
 import SectionTitle from "@/components/elements/SectionTitle";
@@ -44,7 +45,10 @@ export default async function Earthquakes() {
       <section className="py-6 md:py-8 bg-white dark:bg-gray-950">
         <div className="container mx-auto max-w-6xl px-4">
           <SectionTitle title="Son Depremler" />
-          
+          <Link href="/depremler/il" className="inline-flex items-center gap-2 mt-2 text-sm font-semibold text-primary hover:underline">
+            İllere göre depremler <i className="fas fa-arrow-right" aria-hidden="true"></i>
+          </Link>
+
           <div className="mt-6">
             <EarthquakeTable earthquakes={earthquakes} pagination={true} />
           </div>

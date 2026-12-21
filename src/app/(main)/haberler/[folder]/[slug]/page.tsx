@@ -17,6 +17,7 @@ import {
   generateEarthquakeLink,
   generateImageUrl,
   generateNewsLink,
+  generateProvinceLink,
   generateSearchLink,
   LOGO_URL,
 } from "@/utils/helpers/urls";
@@ -66,10 +67,16 @@ export default async function NewsDetail(props: INewsPage) {
   const canonical = absoluteUrl(generateNewsLink(data));
   const metaImage = generateImageUrl(data.image);
   const earthquakeUrl = data.earthquake?.eventId ? generateEarthquakeLink(data.earthquake) : null;
+  // Sürmekte olan dizi haberi tek bir canlı URL'dir: LiveBlogPosting ("CANLI" rozetine aday). Dizi kapanınca NewsArticle.
+  const swarm = data.swarm;
+  const isLive = !!swarm && !swarm.closed_at;
+  const swarmProvinceUrl =
+    swarm?.region_slug && swarm.is_province ? generateProvinceLink(swarm.region_slug) : null;
+  const eventProvince = data.earthquake?.province && data.earthquake?.region_slug ? data.earthquake : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    "@type": isLive ? "LiveBlogPosting" : "NewsArticle",
     headline: data?.title || "",
     name: data?.title || "",
     description: data?.meta_description || "",
@@ -98,6 +105,19 @@ export default async function NewsDetail(props: INewsPage) {
     articleSection: "Haberler",
     keywords: data?.meta_keywords || "",
     url: canonical,
+    ...(isLive && swarm
+      ? {
+          coverageStartTime: swarm.started_at,
+          liveBlogUpdate: [
+            {
+              "@type": "BlogPosting",
+              headline: `${swarm.count} deprem, en büyüğü ${Number(swarm.max_magnitude).toFixed(1)}`,
+              datePublished: swarm.last_event_at || data?.updated_at || "",
+              url: canonical,
+            },
+          ],
+        }
+      : {}),
   };
 
   const tags = data.meta_keywords?.split(",").filter(Boolean) || [];
@@ -227,7 +247,26 @@ export default async function NewsDetail(props: INewsPage) {
                             <i className="fas fa-arrow-right" aria-hidden="true"></i>
                           </Link>
                         )}
+                        {eventProvince && (
+                          <Link
+                            href={generateProvinceLink(eventProvince.region_slug as string)}
+                            className="flex items-center gap-2 mt-2 text-sm font-medium text-primary hover:underline"
+                          >
+                            {eventProvince.province} son depremler
+                            <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                          </Link>
+                        )}
                       </div>
+                    )}
+
+                    {swarmProvinceUrl && (
+                      <Link
+                        href={swarmProvinceUrl}
+                        className="inline-flex items-center gap-2 mt-8 text-sm font-medium text-primary hover:underline"
+                      >
+                        Bölgedeki tüm depremler ve günlük sayılar
+                        <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                      </Link>
                     )}
                   </div>
 
