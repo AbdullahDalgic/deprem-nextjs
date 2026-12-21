@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { API_URL, PUBLISHER, SITE_URL } from "../constants";
-import { generateAssetsUrl } from "./urls";
+import { absoluteUrl, generateAssetsUrl } from "./urls";
 
 interface ISeo {
   title?: string;
@@ -14,14 +14,18 @@ interface ISeo {
   created_at?: string;
   updated_at?: string;
   preload?: string[];
+  type?: "website" | "article";
 }
+
+const SUFFIX = "Deprem Wiki";
 
 export default async function SeoData(data: ISeo) {
   if (!data?.title) {
     data.title =
       "Deprem Wiki - Türkiye ve Dünya'da meydana gelen son depremler";
-  } else {
-    data.title = data.title + " - Deprem Wiki";
+  } else if (!data.title.includes(SUFFIX)) {
+    // Bazı sayfalar başlığa "- Deprem Wiki"yi zaten koyuyor; iki kez eklenmesin.
+    data.title = `${data.title} - ${SUFFIX}`;
   }
 
   const {
@@ -32,7 +36,10 @@ export default async function SeoData(data: ISeo) {
     url = SITE_URL,
     robots = true,
     preload = [],
+    type = "website",
   } = data;
+
+  const canonical = absoluteUrl(url);
 
   const preloadUrls = ["https://fonts.gstatic.com/", API_URL, ...preload];
 
@@ -49,7 +56,7 @@ export default async function SeoData(data: ISeo) {
     alternates: {
       canonical: {
         title: title,
-        url: url,
+        url: canonical,
       },
       types: {
         "application/rss+xml": [
@@ -69,12 +76,17 @@ export default async function SeoData(data: ISeo) {
       "dns-prefetch": preloadUrls,
       preconnect: preloadUrls,
     },
-    robots: robots ? "index, follow" : "noindex, nofollow",
+    robots: robots
+      ? "index, follow, max-image-preview:large"
+      : "noindex, nofollow",
     openGraph: {
       title: title,
       description: description,
       images: image,
-      type: "article",
+      type: type,
+      url: canonical,
+      siteName: SUFFIX,
+      locale: "tr_TR",
     },
     twitter: {
       card: "summary_large_image",

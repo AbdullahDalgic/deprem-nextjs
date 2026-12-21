@@ -11,6 +11,13 @@ import "../../public/assets/css/fontawesome-all.min.css";
 import "../../public/assets/css/main.css";
 import "react-medium-image-zoom/dist/styles.css";
 import "dayjs/locale/tr";
+import type { Metadata } from "next";
+import { SITE_URL } from "@/utils/constants";
+
+// Göreli metadata URL'leri (og:image vb.) bu adrese göre çözülür.
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+};
 
 const roboto = Roboto({
   weight: ["400", "700"],

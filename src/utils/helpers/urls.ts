@@ -52,3 +52,13 @@ export const generateNewsLink = (news: INews) => {
   const folder = dayjs(news?.created_at).format("YYYY-MM-DD");
   return `/haberler/${folder}/${news?.slug}`;
 };
+
+/** Göreli yolu site adresine çevirir: canonical, og:url ve JSON-LD mutlak URL ister. */
+export const absoluteUrl = (path: string = "/") => {
+  if (/^https?:\/\//.test(path)) {
+    return path;
+  }
+  return SITE_URL + (path.startsWith("/") ? path : `/${path}`);
+};
+
+export const LOGO_URL = `${SITE_URL}/assets/img/logo/logo.png`;

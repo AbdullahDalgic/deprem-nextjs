@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import Link from "next/link";
 import API from "@/utils/api/apiConfig";
@@ -12,13 +13,15 @@ import Breadcrumb from "@/components/theme/Breadcrumb";
 import { INews } from "@/utils/interfaces/news";
 import { notFound } from "next/navigation";
 import {
+  absoluteUrl,
+  generateEarthquakeLink,
   generateImageUrl,
   generateNewsLink,
   generateSearchLink,
+  LOGO_URL,
 } from "@/utils/helpers/urls";
 import Image from "next/image";
 import { PiEyesFill } from "react-icons/pi";
-import { FaRegCommentDots } from "react-icons/fa";
 
 interface INewsPage {
   params: Promise<{
@@ -27,10 +30,16 @@ interface INewsPage {
   }>;
 }
 
+// generateMetadata ve sayfa aynı isteği paylaşır: API'ye tek istek, görüntüleme tek sayılır.
+const getNews = cache(async (folder: string, slug: string) => {
+  const date = dayjs(folder).format("YYYY-MM-DD");
+  const { data } = await API.get(`/news/${date}/${slug}`);
+  return (data?.id ? data : null) as INews | null;
+});
+
 export const generateMetadata = async (props: INewsPage) => {
   const { folder, slug } = await props.params;
-  const date = dayjs(folder).format("YYYY-MM-DD");
-  const { data }: { data: INews } = await API.get(`/news/${date}/${slug}`);
+  const data = await getNews(folder, slug);
 
   if (!data) return notFound();
 
@@ -41,44 +50,22 @@ export const generateMetadata = async (props: INewsPage) => {
     url: generateNewsLink(data),
     preload: [generateImageUrl(data?.image)],
     author: PUBLISHER,
+    type: "article",
   });
 };
 
 export default async function NewsDetail(props: INewsPage) {
   const { folder, slug } = await props.params;
-  const date = dayjs(folder).format("YYYY-MM-DD");
-  const { data }: { data: INews } = await API.get(`/news/${date}/${slug}`);
+  const data = await getNews(folder, slug);
   dayjs.locale("tr");
 
-  const canonical = generateNewsLink(data);
-  const metaImage = generateImageUrl(data?.image);
+  if (!data) {
+    return notFound();
+  }
 
-  // Deprem verileri için ikinci bir JSON-LD nesnesi oluşturalım
-  const earthquakeData = data?.earthquake
-    ? {
-      "@context": "https://schema.org",
-      "@type": "SpecialAnnouncement",
-      name: `${data?.earthquake?.location || ""} Depremi`,
-      category: "https://schema.org/DisasterEvent",
-      datePosted: data?.created_at,
-      expires: null,
-      text: `${data?.earthquake?.location || ""} bölgesinde ${data?.earthquake?.magnitude || ""
-        } büyüklüğünde deprem meydana geldi.`,
-      spatialCoverage: {
-        "@type": "Place",
-        name: data?.earthquake?.location || "",
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: data?.earthquake?.lat || 0,
-          longitude: data?.earthquake?.lng || 0,
-        },
-      },
-      announcementLocation: {
-        "@type": "Place",
-        name: "Türkiye",
-      },
-    }
-    : null;
+  const canonical = absoluteUrl(generateNewsLink(data));
+  const metaImage = generateImageUrl(data.image);
+  const earthquakeUrl = data.earthquake?.eventId ? generateEarthquakeLink(data.earthquake) : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -104,9 +91,7 @@ export default async function NewsDetail(props: INewsPage) {
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
-        width: "150",
-        height: "60",
+        url: LOGO_URL,
       },
     },
     articleBody: data?.content?.replace(/<[^>]*>/g, "") || "",
@@ -114,10 +99,6 @@ export default async function NewsDetail(props: INewsPage) {
     keywords: data?.meta_keywords || "",
     url: canonical,
   };
-
-  if (!data) {
-    return notFound();
-  }
 
   const tags = data.meta_keywords?.split(",").filter(Boolean) || [];
 
@@ -127,12 +108,6 @@ export default async function NewsDetail(props: INewsPage) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {earthquakeData && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(earthquakeData) }}
-        />
-      )}
 
       <div className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
         <Breadcrumb
@@ -183,10 +158,6 @@ export default async function NewsDetail(props: INewsPage) {
                       <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                         <PiEyesFill className="text-lg text-primary" />
                         <span className="font-medium">{data.views} Okuma</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-                        <FaRegCommentDots className="text-lg text-primary" />
-                        <span className="font-medium">0 Yorum</span>
                       </div>
                     </div>
                   </div>
@@ -247,6 +218,15 @@ export default async function NewsDetail(props: INewsPage) {
                           Deprem Bilgileri
                         </h3>
                         <EarthquakeDataTableMini earthquake={data?.earthquake} />
+                        {earthquakeUrl && (
+                          <Link
+                            href={earthquakeUrl}
+                            className="inline-flex items-center gap-2 mt-4 text-sm font-medium text-primary hover:underline"
+                          >
+                            Deprem sayfası ve teknik ayrıntılar
+                            <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                          </Link>
+                        )}
                       </div>
                     )}
                   </div>

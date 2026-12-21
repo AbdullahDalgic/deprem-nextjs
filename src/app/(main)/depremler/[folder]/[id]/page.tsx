@@ -1,4 +1,5 @@
-import { SITE_URL } from "@/utils/constants";
+import { cache } from "react";
+import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import Link from "next/link";
 import API from "@/utils/api/apiConfig";
 import dayjs from "dayjs";
@@ -11,18 +12,22 @@ import ShareBottomSide from "@/components/elements/share/ShareBottomSide";
 import Breadcrumb from "@/components/theme/Breadcrumb";
 import { notFound } from "next/navigation";
 import {
+  absoluteUrl,
   generateEarthquakeLink,
+  generateNewsLink,
   generateSearchLink,
   generateImageUrl,
+  LOGO_URL,
 } from "@/utils/helpers/urls";
 import {
+  earthquakeCanonicalPath,
   earthquakeDescription,
   earthquakeMetaImage,
   earthquakeTitle,
 } from "@/utils/helpers/earthquakeHelper";
+import { IEarthquake } from "@/utils/interfaces/earthquakes";
 import Image from "next/image";
 import { PiEyesFill } from "react-icons/pi";
-import { FaRegCommentDots } from "react-icons/fa";
 
 interface IEarthquakePage {
   params: Promise<{
@@ -31,96 +36,78 @@ interface IEarthquakePage {
   }>;
 }
 
+// generateMetadata ve sayfa aynı isteği paylaşır: API'ye tek istek, görüntüleme tek sayılır.
+const getEarthquake = cache(async (folder: string, id: string) => {
+  const { data } = await API.get(`/earthquakes/${folder}/${id}`);
+  return (data?.id || data?.eventId ? data : null) as (IEarthquake & Record<string, any>) | null;
+});
+
 export async function generateMetadata({ params }: IEarthquakePage) {
   const { id, folder } = await params;
-  const { data } = await API.get(`/earthquakes/${folder}/${id}`);
+  const data = await getEarthquake(folder, id);
 
   if (!data) return notFound();
 
   return SeoData({
     title: earthquakeTitle(data),
     description: earthquakeDescription(data),
-    url: generateEarthquakeLink(data),
+    url: earthquakeCanonicalPath(data, generateEarthquakeLink(data)),
+    image: earthquakeMetaImage(data),
   });
 }
 
 export default async function EarthquakeData({ params }: IEarthquakePage) {
   const { id, folder } = await params;
-  const { data } = await API.get(`/earthquakes/${folder}/${id}`);
+  const data = await getEarthquake(folder, id);
   dayjs.locale("tr");
-
-  const canonical = generateEarthquakeLink(data);
-  const metaImage = earthquakeMetaImage();
-  const title = earthquakeTitle(data);
-  const description = earthquakeDescription(data);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SpecialAnnouncement",
-    name: title,
-    category: "https://schema.org/DisasterEvent",
-    datePosted: data?.created_at || data?.eventDate || "",
-    expires: null,
-    text: description,
-    spatial: {
-      "@type": "Place",
-      name: data?.location || "",
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: data?.lat || 0,
-        longitude: data?.lng || 0,
-      },
-    },
-    announcementLocation: {
-      "@type": "Place",
-      name: "Türkiye",
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": canonical,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Deprem Wiki",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
-        width: "150",
-        height: "60",
-      },
-    },
-    url: canonical,
-  };
-
-  const geoJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: title,
-    startDate: data?.eventDate || "",
-    description: description,
-    location: {
-      "@type": "Place",
-      name: data?.location || "",
-      address: {
-        "@type": "PostalAddress",
-        addressCountry: "Türkiye",
-        addressRegion: data?.location?.split(" ")[0] || "",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: data?.lat || 0,
-        longitude: data?.lng || 0,
-        elevation: -(data?.depth || 0),
-      },
-    },
-    image: metaImage,
-    url: canonical,
-  };
 
   if (!data) {
     return notFound();
   }
+
+  const pageUrl = absoluteUrl(generateEarthquakeLink(data));
+  const newsUrl = data.news?.slug ? generateNewsLink(data.news) : null;
+  const metaImage = earthquakeMetaImage(data);
+  const title = earthquakeTitle(data);
+  const description = earthquakeDescription(data);
+
+  // Deprem için zengin sonuç tipi yok; sayfayı ve konumu doğru tanımlamak yeterli.
+  // (Eski SpecialAnnouncement/Event şemaları yanlış tipti.)
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": pageUrl,
+    url: pageUrl,
+    name: title,
+    description: description,
+    inLanguage: "tr-TR",
+    datePublished: data.created_at || data.eventDate || "",
+    primaryImageOfPage: metaImage,
+    about: {
+      "@type": "Place",
+      name: data.location || "",
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: Number(data.lat) || 0,
+        longitude: Number(data.lng) || 0,
+      },
+    },
+    isPartOf: {
+      "@type": "WebSite",
+      name: PUBLISHER,
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: PUBLISHER,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: LOGO_URL,
+      },
+    },
+    ...(newsUrl ? { relatedLink: absoluteUrl(newsUrl) } : {}),
+  };
 
   return (
     <>
@@ -128,16 +115,12 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(geoJsonLd) }}
-      />
 
       <div className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
         <Breadcrumb
           breadcrumbCategory={"Depremler"}
           breadcrumbCategoryLink={`${SITE_URL}/depremler`}
-          breadcrumbPostUrl={canonical}
+          breadcrumbPostUrl={pageUrl}
           breadcrumbPostTitle={title}
         />
       </div>
@@ -147,7 +130,7 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
           {/* Sol Sidebar - Share Buttons (Desktop) - Container dışında, absolute */}
           <div className="hidden xl:block absolute top-0" style={{ left: 'max(1rem, calc((100vw - 1152px) / 2 - 80px))' }}>
             <div className="sticky top-24">
-              <ShareLeftSide canonical={canonical} title={title} />
+              <ShareLeftSide canonical={pageUrl} title={title} />
             </div>
           </div>
 
@@ -173,16 +156,12 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
                           {dayjs(data?.eventDate).format("HH:mm")}
                         </time>
                       </div>
-                      {data?.views && (
+                      {data.views ? (
                         <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                           <PiEyesFill className="text-lg text-primary" />
                           <span className="font-medium">{data.views} Okuma</span>
                         </div>
-                      )}
-                      <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-                        <FaRegCommentDots className="text-lg text-primary" />
-                        <span className="font-medium">0 Yorum</span>
-                      </div>
+                      ) : null}
                     </div>
                   </div>
 
@@ -222,6 +201,23 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
                       {description}
                     </p>
 
+                    {newsUrl && (
+                      <Link
+                        href={newsUrl}
+                        className="flex items-center justify-between gap-4 p-4 mb-6 rounded-lg border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors"
+                      >
+                        <span>
+                          <span className="block text-xs font-semibold uppercase tracking-wide text-primary mb-1">
+                            Bu depremin haberi
+                          </span>
+                          <span className="block font-semibold text-gray-900 dark:text-white">
+                            {data.news?.title}
+                          </span>
+                        </span>
+                        <i className="fas fa-arrow-right text-primary" aria-hidden="true"></i>
+                      </Link>
+                    )}
+
                     {/* Deprem Bilgileri */}
                     <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
                       <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-5">
@@ -256,7 +252,7 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
 
                       {/* Share Buttons (Mobile/Tablet) */}
                       <div className="lg:hidden">
-                        <ShareBottomSide canonical={canonical} title={title} />
+                        <ShareBottomSide canonical={pageUrl} title={title} />
                       </div>
                     </div>
                   </div>
