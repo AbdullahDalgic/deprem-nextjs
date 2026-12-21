@@ -4,9 +4,16 @@ import { EMAIL, SOCIAL } from "@/utils/constants";
 import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
 import { RiGlobalLine, RiShieldCheckLine, RiFileTextLine, RiContactsLine, RiCodeSSlashLine } from "react-icons/ri";
 
+export interface IFooterProvince {
+  slug: string;
+  name: string;
+}
+
 interface IFooter3 {
   footerClass: string;
   logoWhite: boolean;
+  /** Son 30 günde en çok deprem olan iller (sunucuda çekilir); boşsa yalnızca "Tüm iller" görünür. */
+  provinces?: IFooterProvince[];
 }
 
 const getSocialIcon = (key: string) => {
@@ -17,7 +24,43 @@ const getSocialIcon = (key: string) => {
   return RiGlobalLine;
 };
 
-export default function Footer3({ footerClass, logoWhite }: IFooter3) {
+const inlineLink =
+  "text-primary-400 hover:text-primary-300 dark:text-primary-500 dark:hover:text-primary-400 font-medium transition-colors";
+
+const FOOTER_LINKS: { title: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: "Depremler",
+    links: [
+      { href: "/depremler", label: "Son depremler" },
+      { href: "/depremler/bugun", label: "Bugünkü depremler" },
+      { href: "/depremler/hafta", label: "Haftalık özet" },
+      { href: "/depremler/il", label: "İllere göre depremler" },
+      { href: "/haberler", label: "Deprem haberleri" },
+    ],
+  },
+  {
+    title: "Deprem Wiki",
+    links: [
+      { href: "/hakkimizda", label: "Hakkımızda" },
+      { href: "/apps", label: "Uygulamalar" },
+      { href: "/ara", label: "Deprem ara" },
+    ],
+  },
+];
+
+export default function Footer3({ footerClass, logoWhite, provinces = [] }: IFooter3) {
+  const groups = [
+    FOOTER_LINKS[0],
+    {
+      title: "Hareketli iller",
+      links: [
+        ...provinces.map((p) => ({ href: `/depremler/il/${p.slug}`, label: p.name })),
+        { href: "/depremler/il", label: "Tüm iller" },
+      ],
+    },
+    ...FOOTER_LINKS.slice(1),
+  ];
+
   return (
     <>
       <footer className={`footer-area ${footerClass} bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 border-t border-gray-800 dark:border-gray-800`}>
@@ -50,9 +93,9 @@ export default function Footer3({ footerClass, logoWhite }: IFooter3) {
                     height={36}
                     className="h-9 w-auto"
                   />
-                  <h1 className="text-white text-xl md:text-2xl font-bold">
+                  <span className="text-white text-xl md:text-2xl font-bold">
                     Deprem Wiki - Türkiye
-                  </h1>
+                  </span>
                 </div>
               </Link>
             </div>
@@ -79,48 +122,51 @@ export default function Footer3({ footerClass, logoWhite }: IFooter3) {
             </div>
           </div>
 
-          {/* Content */}
-          <div className="mb-12">
-            <div className="flex flex-col gap-4">
-              <p className="text-sm md:text-base text-gray-300 dark:text-gray-400 leading-relaxed">
-                Depremler, yaşamı etkileyen ciddi doğal afetlerdir. Bu
-                nedenle, toplumu bilgilendirmek ve hazırlıklı hale getirmek
-                amacıyla geliştirdiğimiz bu açık kaynak yazılımlar ile,
-                depremler hakkında en güncel ve doğru bilgileri sağlamayı
-                hedeflemektedir. Ayrıca, bu platforma entegre ettiğimiz{" "}
-                <Link href="/apps" target="_blank" className="text-primary-400 hover:text-primary-300 dark:text-primary-500 dark:hover:text-primary-400 font-medium transition-colors">
-                  tarayıcı uzantısı
+          {/* Açıklama ve bağlantılar */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
+            <div className="md:col-span-5 flex flex-col gap-4 text-sm text-gray-300 dark:text-gray-400 leading-relaxed">
+              <p>
+                Deprem Wiki, Türkiye ve çevresindeki depremleri Kandilli
+                Rasathanesi verisiyle dakika dakika takip eden ücretsiz bir
+                deprem bilgi servisidir. Kaydedilen her deprem sitede
+                yayınlanır; büyük depremler{" "}
+                <Link href="/apps" className={inlineLink}>
+                  mobil uygulama ve tarayıcı eklentisiyle
                 </Link>{" "}
-                sayesinde kullanıcılarımız, deprem haberlerine anlık erişim
-                sağlayabilir.
+                anlık bildirim olarak gönderilir, sosyal medya hesaplarımızda
+                paylaşılır.
               </p>
-
-              <p className="text-sm md:text-base text-gray-300 dark:text-gray-400 leading-relaxed">
-                Sosyal medya hesaplarımız (Instagram, Facebook, Twitter)
-                aracılığıyla da topluluk ile etkileşimde bulunarak, deprem
-                güvenliği ve farkındalığı konusunda bilinçlendirme
-                faaliyetleri yürütmekteyiz. Amacımız, her bireyin bu konuda
-                bilgi sahibi olması ve olası bir deprem durumuna karşı
-                hazırlıklı olmasını sağlamak.
-              </p>
-
-              <p className="text-sm md:text-base text-gray-300 dark:text-gray-400 leading-relaxed">
-                Birlikte hareket ederek daha güvenli bir toplum oluşturmayı
-                umuyoruz. Projemiz hakkında daha fazla bilgi almak veya
-                katkıda bulunmak isterseniz{" "}
-                <Link href="/iletisim" className="text-primary-400 hover:text-primary-300 font-medium">
+              <p>
+                Deprem Wiki resmî bir kurum değildir; resmî açıklamalar için
+                AFAD ve Kandilli Rasathanesi&apos;ni takip edin. Görüş ve
+                önerileriniz için{" "}
+                <Link href="/iletisim" className={inlineLink}>
                   iletişim
                 </Link>{" "}
-                sayfamızdan veya{" "}
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="text-primary-400 hover:text-primary-300 font-medium"
-                >
+                sayfasından ya da{" "}
+                <a href={`mailto:${EMAIL}`} className={inlineLink}>
                   {EMAIL}
                 </a>{" "}
-                adresinden bize ulaşabilirsiniz.
+                adresinden bize yazabilirsiniz.
               </p>
             </div>
+
+            <nav aria-label="Alt menü" className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+              {groups.map((group) => (
+                <div key={group.title}>
+                  <p className="text-sm font-semibold text-white mb-3">{group.title}</p>
+                  <ul className="space-y-2">
+                    {group.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="text-sm text-gray-400 hover:text-white transition-colors">
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
           </div>
 
           {/* Copyright */}

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import useTheme from "@/utils/store";
 import React from "react";
 import Header3 from "./Header/Header3";
-import Footer3 from "./Footer/Footer3";
+import Footer3, { IFooterProvince } from "./Footer/Footer3";
 import BackToTop from "@/components/elements/BackToTop";
 import NEXT_API from "@/utils/api/apiConfigNextjs";
 import "dayjs/locale/tr";
@@ -32,6 +32,7 @@ interface ILayout {
   footerClass?: string;
   headTitle?: string;
   logoWhite?: boolean;
+  footerProvinces?: IFooterProvince[];
 }
 
 const jsonLdMobileApp = {
@@ -71,6 +72,7 @@ export default function Layout({
   children,
   footerClass = "black-bg",
   logoWhite,
+  footerProvinces = [],
 }: ILayout) {
   dayjs.locale("tr");
 
@@ -195,7 +197,7 @@ export default function Layout({
 
       <main className="main">{children}</main>
 
-      <Footer3 footerClass={footerClass} logoWhite={!!logoWhite} />
+      <Footer3 footerClass={footerClass} logoWhite={!!logoWhite} provinces={footerProvinces} />
       <BackToTop />
 
       <a
