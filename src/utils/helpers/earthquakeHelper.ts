@@ -30,7 +30,7 @@ export const earthquakeMetaImage = (earthquake?: IEarthquake) => {
   if (image) {
     return generateImageUrl(image);
   }
-  return generateAssetsUrl(`/assets/img/logo/logo.png`);
+  return generateAssetsUrl(`/assets/img/logo/og-default.png`);
 };
 
 /** Haberi olan depremde asıl sayfa haberdir (karar 2); deprem sayfası canonical'ı habere verir. */

@@ -77,11 +77,11 @@ const MobileMenu = ({ handleMobileMenuClose }: IMobileMenu) => {
                 className="w-auto h-10 dark:hidden"
               /> */}
               <img
-                src={generateAssetsUrl(`/assets/img/logo/logo.png`)}
-                alt="Logo"
-                width={40}
-                height={40}
-                className="w-auto h-10 dark:hidden"
+                src={generateAssetsUrl(`/assets/img/logo/logo.svg`)}
+                alt="Deprem Wiki logosu"
+                width={56}
+                height={32}
+                className="w-auto h-8 dark:hidden"
               />
 
               {/* <Image
@@ -93,11 +93,11 @@ const MobileMenu = ({ handleMobileMenuClose }: IMobileMenu) => {
                 className="w-auto h-10 hidden dark:block"
               /> */}
               <img
-                src={generateAssetsUrl(`/assets/img/logo/w_logo.png`)}
-                alt="Logo"
-                width={40}
-                height={40}
-                className="w-auto h-10 hidden dark:block"
+                src={generateAssetsUrl(`/assets/img/logo/w_logo.svg`)}
+                alt="Deprem Wiki logosu"
+                width={56}
+                height={32}
+                className="w-auto h-8 hidden dark:block"
               />
               <span className="text-lg font-bold text-gray-900 dark:text-white">
                 Deprem Wiki

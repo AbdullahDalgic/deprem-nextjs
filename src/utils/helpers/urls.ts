@@ -61,4 +61,5 @@ export const absoluteUrl = (path: string = "/") => {
   return SITE_URL + (path.startsWith("/") ? path : `/${path}`);
 };
 
-export const LOGO_URL = `${SITE_URL}/assets/img/logo/logo.png`;
+/** Yayıncı logosu (şema): kare, opak, 512 px. */
+export const LOGO_URL = `${SITE_URL}/icon-512.png`;

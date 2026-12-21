@@ -32,8 +32,10 @@ export const META = {
 };
 
 export const LOGO = {
-  white: "/assets/img/logo/w_logo.png",
-  black: "/assets/img/logo/logo.png",
+  white: "/assets/img/logo/w_logo.svg",
+  black: "/assets/img/logo/logo.svg",
+  /** Kare, opak simge (şema/paylaşım için). */
+  icon: "/icon-512.png",
 };
 
 export const PAGINATION_LIMIT = 9;

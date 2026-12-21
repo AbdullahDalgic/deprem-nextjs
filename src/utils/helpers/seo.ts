@@ -31,7 +31,7 @@ export default async function SeoData(data: ISeo) {
   const {
     title,
     description = "Türkiye'deki son depremler ve deprem haberleri",
-    image = generateAssetsUrl(`/assets/img/logo/logo.png`),
+    image = generateAssetsUrl(`/assets/img/logo/og-default.png`),
     author = PUBLISHER,
     url = SITE_URL,
     robots = true,
@@ -97,9 +97,13 @@ export default async function SeoData(data: ISeo) {
       images: image,
     },
     icons: {
-      icon: generateAssetsUrl(`/assets/img/logo/logo.png`),
-      apple: generateAssetsUrl(`/assets/img/logo/logo.png`),
+      icon: [
+        { url: "/favicon.ico", sizes: "48x48" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+      ],
+      apple: "/apple-touch-icon.png",
     },
+    manifest: "/site.webmanifest",
     verification: {
       other: {
         "fediverse:creator": "@depremwiki@sosyal.teknofest.app",

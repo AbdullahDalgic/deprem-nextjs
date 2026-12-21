@@ -64,11 +64,21 @@ export default function Menu({
                     className="w-auto"
                   /> */}
                   <img
-                    src={`/assets/img/logo/${white ? "w_logo" : "logo"}.png`}
-                    alt="Logo"
-                    style={{ width: "50px", height: "50px" }}
-                    className="w-auto"
+                    src={`/assets/img/logo/${white ? "w_logo" : "logo"}.svg`}
+                    alt="Deprem Wiki logosu"
+                    width={56}
+                    height={32}
+                    className={white ? "h-8 w-auto" : "h-8 w-auto dark:hidden"}
                   />
+                  {!white && (
+                    <img
+                      src="/assets/img/logo/w_logo.svg"
+                      alt="Deprem Wiki logosu"
+                      width={56}
+                      height={32}
+                      className="h-8 w-auto hidden dark:block"
+                    />
+                  )}
                   <h1
                     className={`text-base sm:text-lg font-bold ${white ? "text-white" : "text-black dark:text-white"
                       }`}

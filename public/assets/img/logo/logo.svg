@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -122 1082 616" width="1082" height="616">
+<defs><clipPath id="m40c"><rect x="-4" y="0" width="1082" height="400"/></clipPath><mask id="m40m" maskUnits="userSpaceOnUse" x="-4" y="-122" width="1082" height="616">
+<rect x="-4" y="-122" width="1082" height="616" fill="#fff"/>
+<path d="M 350 200 L 418 196 L 440 266 L 490 -94 L 542 466 L 592 82" fill="none" stroke="#000" stroke-width="56" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 150 200 H 350" stroke="#000" stroke-width="56"/>
+</mask><linearGradient id="m40g" gradientUnits="userSpaceOnUse" x1="0" y1="193.3" x2="0" y2="384">
+<stop offset="0" stop-color="#0f1e3d" stop-opacity="0"/><stop offset="1" stop-color="#0f1e3d"/></linearGradient></defs>
+
+<path d="M 40 40 H 210 A 160 160 0 0 1 210 360 H 40 Z" fill="none" stroke="#0f1e3d" stroke-width="80" stroke-linejoin="miter" mask="url(#m40m)"/>
+<path d="M 656 460 L 768 -60 L 888 460 L 1032 -60" fill="none" stroke="#0f1e3d" stroke-width="80" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#m40c)"/>
+<path d="M 350 200 L 418 196 L 440 266 L 490 -94 L 542 466 L 592 82" fill="none" stroke="#ff2d3f" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"/><path d="M 96 200 L 350 186 L 350 214 Z" fill="#ff2d3f"/><path d="M 578 82 L 606 82 L 696.9172928243182 400 L 608.6827071756818 400 Z" fill="#ff2d3f"/>
+<path d="M 578 82 L 606 82 L 696.9172928243182 400 L 608.6827071756818 400 Z" fill="#ff2d3f"/>
+<path d="M 578 82 L 606 82 L 696.9172928243182 400 L 608.6827071756818 400 Z" fill="url(#m40g)"/>
+</svg>

@@ -27,10 +27,11 @@ export default function Sidebar() {
     <aside className="fixed left-0 top-0 h-screen w-72 bg-slate-900 text-white flex flex-col z-40 border-r border-slate-800 shadow-2xl">
       <div className="p-8 flex items-center gap-3 border-b border-slate-800/50 bg-slate-950/20">
         <img
-          src={`/assets/img/logo/w_logo.png`}
-          alt="Logo"
-          style={{ width: "50px", height: "50px" }}
-          className="w-auto"
+          src="/assets/img/logo/w_logo.svg"
+          alt="Deprem Wiki logosu"
+          width={56}
+          height={32}
+          className="h-8 w-auto"
         />
         <div className="flex flex-col">
           <h1 className="text-lg font-bold text-slate-500 tracking-tight">Deprem Wiki</h1>

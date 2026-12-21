@@ -18,6 +18,7 @@ import {
   LOGO,
   META,
   PUBLISHER,
+  SITE_URL,
 } from "@/utils/constants";
 
 interface ILayout {
@@ -53,7 +54,7 @@ const jsonLdMobileApp = {
     availability: "https://schema.org/InStock",
   },
   description: META.description,
-  image: LOGO.white,
+  image: `${SITE_URL}${LOGO.icon}`,
   author: {
     "@type": "Person",
     name: AUTHOR,

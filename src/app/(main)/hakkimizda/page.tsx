@@ -29,7 +29,7 @@ export default function About() {
     operatingSystem: "Web, Android, iOS, Browser Extensions",
     applicationCategory: "NewsApplication",
     description: META.description,
-    image: LOGO.white,
+    image: `${SITE_URL}${LOGO.icon}`,
     url: "https://deprem.wiki",
     datePublished: "2025-04-14",
     creator: {

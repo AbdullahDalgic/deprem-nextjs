@@ -42,12 +42,13 @@ export default function Footer3({ footerClass, logoWhite }: IFooter3) {
                     priority={false}
                     className="w-auto"
                   /> */}
+                  {/* Alt bilgi zemini her zaman koyu: beyaz harfli logo. */}
                   <img
-                    src={`/assets/img/logo/${logoWhite ? "logo" : "w_logo"
-                      }.png`}
-                    alt="Logo"
-                    style={{ width: "50px", height: "50px" }}
-                    className="w-auto"
+                    src="/assets/img/logo/w_logo.svg"
+                    alt="Deprem Wiki logosu"
+                    width={63}
+                    height={36}
+                    className="h-9 w-auto"
                   />
                   <h1 className="text-white text-xl md:text-2xl font-bold">
                     Deprem Wiki - Türkiye
