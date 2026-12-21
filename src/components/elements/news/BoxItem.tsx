@@ -6,6 +6,7 @@ import { PiEyesFill } from "react-icons/pi";
 import { FaRegCommentDots } from "react-icons/fa";
 import { IoShareSocialSharp } from "react-icons/io5";
 import { PUBLISHER } from "@/utils/constants";
+import { generateImageUrl, generateNewsLink } from "@/utils/helpers/urls";
 import Image from "next/image";
 
 interface IBoxItem {
