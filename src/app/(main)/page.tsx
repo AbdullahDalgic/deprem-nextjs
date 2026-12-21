@@ -128,7 +128,7 @@ export default async function Home() {
 
           {/* İstatistikler with enhanced glassmorphism */}
           <div className="relative">
-            <HeroStats earthquakes={last_earthquakes} />
+            <HeroStats earthquakes={last_earthquakes} last24h={data?.last_24h ?? null} />
           </div>
         </div>
 

@@ -9,30 +9,26 @@ import { generateEarthquakeLink } from "@/utils/helpers/urls";
 
 interface HeroStatsProps {
   earthquakes: IEarthquake[];
+  /** API'nin gerçek 24 saatlik özeti; yoksa (eski API) son kayıtlardan hesaplanır. */
+  last24h?: { count: number; largest: IEarthquake | null } | null;
 }
 
-export default function HeroStats({ earthquakes }: HeroStatsProps) {
-  // Bugünkü deprem sayısı
-  const todayCount = earthquakes.filter((eq) =>
-    dayjs(eq.eventDate).isSame(dayjs(), "day")
-  ).length;
-
-  // En büyük deprem
-  const largestEarthquake = earthquakes.length > 0
+export default function HeroStats({ earthquakes, last24h }: HeroStatsProps) {
+  // Son kayıtlar yalnızca son birkaç dakikayı kapsar; doğru değer API'nin 24 saatlik özetidir.
+  const fallbackLargest = earthquakes.length > 0
     ? earthquakes.reduce((prev, current) =>
-        current.magnitude > prev.magnitude ? current : prev
+        Number(current.magnitude) > Number(prev.magnitude) ? current : prev
       )
     : null;
+  const largestEarthquake = last24h ? last24h.largest : fallbackLargest;
 
-  // En büyük deprem linki
   const largestEarthquakeLink = largestEarthquake
     ? generateEarthquakeLink(largestEarthquake)
     : null;
 
-  // Son 24 saatteki deprem sayısı
-  const last24Hours = earthquakes.filter((eq) =>
-    dayjs().diff(dayjs(eq.eventDate), "hour") <= 24
-  ).length;
+  const last24Hours = last24h
+    ? last24h.count
+    : earthquakes.filter((eq) => dayjs().diff(dayjs(eq.eventDate), "hour") < 24).length;
 
   const stats = [
     {
@@ -45,8 +41,8 @@ export default function HeroStats({ earthquakes }: HeroStatsProps) {
     },
     {
       icon: <TbWaveSawTool className="text-3xl md:text-4xl" />,
-      value: largestEarthquake?.magnitude || 0,
-      label: "En Büyük Deprem",
+      value: largestEarthquake ? Number(largestEarthquake.magnitude).toFixed(1) : "-",
+      label: "Son 24 Saatin En Büyüğü",
       color: "text-orange-300 dark:text-orange-400",
       accentColor: "from-orange-500/30 to-orange-600/20",
       href: largestEarthquakeLink,
