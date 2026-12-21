@@ -45,9 +45,17 @@ export default async function Earthquakes() {
       <section className="py-6 md:py-8 bg-white dark:bg-gray-950">
         <div className="container mx-auto max-w-6xl px-4">
           <SectionTitle title="Son Depremler" />
-          <Link href="/depremler/il" className="inline-flex items-center gap-2 mt-2 text-sm font-semibold text-primary hover:underline">
-            İllere göre depremler <i className="fas fa-arrow-right" aria-hidden="true"></i>
-          </Link>
+          <div className="flex flex-wrap gap-x-6 gap-y-1 mt-2 text-sm font-semibold">
+            <Link href="/depremler/bugun" className="inline-flex items-center gap-2 text-primary hover:underline">
+              Bugünkü depremler <i className="fas fa-arrow-right" aria-hidden="true"></i>
+            </Link>
+            <Link href="/depremler/hafta" className="inline-flex items-center gap-2 text-primary hover:underline">
+              Haftalık özet <i className="fas fa-arrow-right" aria-hidden="true"></i>
+            </Link>
+            <Link href="/depremler/il" className="inline-flex items-center gap-2 text-primary hover:underline">
+              İllere göre depremler <i className="fas fa-arrow-right" aria-hidden="true"></i>
+            </Link>
+          </div>
 
           <div className="mt-6">
             <EarthquakeTable earthquakes={earthquakes} pagination={true} />

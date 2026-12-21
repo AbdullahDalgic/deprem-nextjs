@@ -16,6 +16,7 @@ import {
   generateEarthquakeLink,
   generateNewsLink,
   generateProvinceLink,
+  generateDailyReportLink,
   generateSearchLink,
   generateImageUrl,
   LOGO_URL,
@@ -230,6 +231,16 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
                         <i className="fas fa-arrow-right text-primary" aria-hidden="true"></i>
                       </Link>
                     )}
+
+                    <Link
+                      href={generateDailyReportLink(dayjs(data.eventDate).format("YYYY-MM-DD"))}
+                      className="flex items-center justify-between gap-4 p-4 mb-6 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary transition-colors"
+                    >
+                      <span className="font-semibold text-gray-900 dark:text-white">
+                        {dayjs(data.eventDate).format("D MMMM YYYY")} günü tüm depremler
+                      </span>
+                      <i className="fas fa-arrow-right text-primary" aria-hidden="true"></i>
+                    </Link>
 
                     {/* Deprem Bilgileri */}
                     <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">

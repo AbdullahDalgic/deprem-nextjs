@@ -53,6 +53,10 @@ export const generateEarthquakeLink = (earthquake: IEarthquake) => {
   return `/depremler/${folder}/${eventId}`;
 };
 
+/** Günlük özet: /depremler/2026-12-22; haftalık: /depremler/hafta/2026-12-21 (pazartesi). */
+export const generateDailyReportLink = (date: string) => `/depremler/${date}`;
+export const generateWeeklyReportLink = (monday: string) => `/depremler/hafta/${monday}`;
+
 /** İl sayfası: /depremler/il/van. */
 export const generateProvinceLink = (slug: string) => `/depremler/il/${slug}`;
 
