@@ -34,6 +34,11 @@ const Scripts = () => {
       </Script> */}
 
       <Script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6835841367939489"
+        crossOrigin="anonymous"
+      />
+      <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-NX6P3CKR55"
         strategy="lazyOnload"
         id="google-analytics-script"
