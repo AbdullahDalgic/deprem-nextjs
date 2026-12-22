@@ -35,7 +35,7 @@ export default function TermsOfUse() {
             </h1>
             <div className="flex items-center justify-center gap-2 text-gray-600 dark:text-gray-400">
               <RiCalendarLine className="text-lg" />
-              <span className="font-medium">Yürürlük Tarihi: 30 Eylül 2024</span>
+              <span className="font-medium">Son güncelleme: 22 Aralık 2026</span>
             </div>
           </div>
 
@@ -44,7 +44,7 @@ export default function TermsOfUse() {
             <div className="px-6 md:px-8 py-8 md:py-10">
               <div className="prose prose-lg dark:prose-invert max-w-none">
                 <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
-                  Bu web sitesine (deprem.wiki) ve ilişkili uygulamalara (örneğin, Chrome uzantısı) erişim sağlayarak, aşağıda belirtilen kullanım koşullarını kabul etmiş olursunuz. Bu koşullar, Deprem Wiki tarafından sunulan hizmetlerin kullanımını düzenler ve web sitesini veya uygulamalarını kullanmanız durumunda geçerli olacaktır.
+                  Bu web sitesine (deprem.wiki) ve ilişkili uygulamalara (mobil uygulama ve tarayıcı eklentisi) erişim sağlayarak, aşağıda belirtilen kullanım koşullarını kabul etmiş olursunuz. Bu koşullar, Deprem Wiki tarafından sunulan hizmetlerin kullanımını düzenler ve web sitesini veya uygulamalarını kullanmanız durumunda geçerli olacaktır.
                 </p>
 
                 <div className="space-y-8">
@@ -59,37 +59,29 @@ export default function TermsOfUse() {
 
                   <section>
                     <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
-                      2. Kullanıcı Hesapları
+                      2. Üyelik ve Ücret
                     </h2>
-                    <ul className="space-y-3 text-base text-gray-700 dark:text-gray-300 ml-6">
-                      <li className="list-disc">
-                        Web sitemizde veya uygulamalarımızda bir hesap oluşturduğunuzda, doğru ve eksiksiz bilgi vermeyi kabul edersiniz.
-                      </li>
-                      <li className="list-disc">
-                        Hesap açmak için zorunlu bilgiler e-posta adresi ve paroladır. İsim, soyisim ve profil fotoğrafı isteğe bağlıdır.
-                      </li>
-                      <li className="list-disc">
-                        Hesabınızdan yapılan tüm faaliyetlerden siz sorumlusunuz. Hesabınızı korumak için şifrenizi gizli tutmalısınız. Şifrenizi üçüncü taraflarla paylaşmamalısınız.
-                      </li>
-                      <li className="list-disc">
-                        Deprem Wiki, kullanıcı hesaplarını gerektiğinde askıya alma veya kapatma hakkını saklı tutar.
-                      </li>
-                    </ul>
+                    <p className="text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                      Deprem Wiki ücretsizdir ve kullanmak için üyelik gerekmez.
+                    </p>
                   </section>
 
                   <section>
                     <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
-                      3. Kullanıcı Yorumları
+                      3. Reklamlar
                     </h2>
-                    <ul className="space-y-3 text-base text-gray-700 dark:text-gray-300 ml-6">
+                    <p className="text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                      Hizmetin sürdürülebilmesi için web sitesinde ve mobil uygulamada üçüncü taraf reklamları gösterilebilir.
+                    </p>
+                    <ul className="space-y-3 text-base text-gray-700 dark:text-gray-300 ml-6 mb-4">
                       <li className="list-disc">
-                        Kullanıcılar, deprem haberleri altına yorum yapabilirler. Yorumlar, kullanıcı adı ve varsa profil fotoğrafı ile birlikte yayınlanır.
+                        Reklamlar Google AdSense ve Google AdMob tarafından sunulur ve uygulamada “Reklam” olarak işaretlenir.
                       </li>
                       <li className="list-disc">
-                        Yorumlarınızda başkalarının haklarını ihlal etmemeli, hakaret, tehdit, yasa dışı içerik veya yanıltıcı bilgiler paylaşmamalısınız.
+                        Reklamı yapılan ürün ve hizmetler Deprem Wiki'nin tavsiyesi değildir; içeriklerinden reklam veren sorumludur.
                       </li>
                       <li className="list-disc">
-                        Deprem Wiki, uygun görmediği yorumları kaldırma veya düzenleme hakkını saklı tutar.
+                        Reklamlara otomatik araçlarla veya yanıltıcı biçimde tıklanması yasaktır.
                       </li>
                     </ul>
                   </section>
@@ -99,16 +91,8 @@ export default function TermsOfUse() {
                       4. Toplanan Veriler ve Gizlilik
                     </h2>
                     <p className="text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                      Deprem Wiki, kullanıcılarından topladığı verileri <strong className="text-gray-900 dark:text-white">Gizlilik Politikası</strong>'nda belirtildiği şekilde kullanır. Web sitemizi ve uygulamalarımızı kullanarak, Gizlilik Politikası'nda açıklanan veri işleme süreçlerini kabul etmiş olursunuz.
+                      Hangi verilerin toplandığı, neden kullanıldığı ve kimlerle paylaşıldığı <a href="/sayfalar/gizlilik-politikasi" className="text-primary font-medium underline">Gizlilik Politikası</a> sayfasında açıklanır.
                     </p>
-                    <ul className="space-y-3 text-base text-gray-700 dark:text-gray-300 ml-6">
-                      <li className="list-disc">
-                        IP adresi ve konum bilgileri, deprem haberleri ve analizler sağlamak amacıyla toplanmaktadır.
-                      </li>
-                      <li className="list-disc">
-                        Verilerinizi korumak için gerekli güvenlik önlemleri alınmaktadır. Detaylar için lütfen <strong className="text-gray-900 dark:text-white">Gizlilik Politikası</strong>'nı inceleyin.
-                      </li>
-                    </ul>
                   </section>
 
                   <section>
@@ -116,17 +100,20 @@ export default function TermsOfUse() {
                       5. Sorumluluk Reddi
                     </h2>
                     <p className="text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                      Deprem Wiki platformunda sunulan deprem haberleri ve analizleri, üçüncü taraf veri sağlayıcılarından alınmakta olup, olabildiğince güncel ve doğru bilgiler sunmaya çalışıyoruz. Ancak:
+                      Deprem verileri Boğaziçi Üniversitesi Kandilli Rasathanesi'nden otomatik olarak alınır. Deprem Wiki resmî bir kurum değildir ve <strong className="text-gray-900 dark:text-white">bir erken uyarı sistemi değildir</strong>; bildirimler deprem gerçekleştikten sonra gönderilir.
                     </p>
-                    <ul className="space-y-3 text-base text-gray-700 dark:text-gray-300 ml-6">
+                    <ul className="space-y-3 text-base text-gray-700 dark:text-gray-300 ml-6 mb-4">
                       <li className="list-disc">
-                        Sağlanan bilgilerde eksiklikler, gecikmeler veya hatalar olabilir.
+                        Bilgilerde eksiklik, gecikme veya hata olabilir; ilk açıklanan değerler sonradan değişebilir.
                       </li>
                       <li className="list-disc">
-                        Deprem haberlerinin doğruluğu, zamanlaması veya güncelliği konusunda herhangi bir garanti vermiyoruz.
+                        Bildirimlerin her cihaza zamanında ulaşacağını garanti etmeyiz.
                       </li>
                       <li className="list-disc">
-                        Deprem Wiki platformunu kullanarak, bu bilgilerin kullanımıyla ilgili herhangi bir zarardan sorumlu olmadığımızı kabul edersiniz.
+                        Can ve mal güvenliğiyle ilgili kararlarınızda AFAD ve diğer resmî kurumların açıklamalarını esas alın.
+                      </li>
+                      <li className="list-disc">
+                        Bu bilgilerin kullanımından doğabilecek zararlardan, yasaların izin verdiği ölçüde sorumlu değiliz.
                       </li>
                     </ul>
                   </section>
