@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import Link from "next/link";
-import API from "@/utils/api/apiConfig";
+import { fetchDetail } from "@/utils/api/fetchDetail";
 import dayjs from "dayjs";
 import Zoom from "react-medium-image-zoom";
 import SeoData from "@/utils/helpers/seo";
@@ -34,8 +34,7 @@ interface INewsPage {
 // generateMetadata ve sayfa aynı isteği paylaşır: API'ye tek istek, görüntüleme tek sayılır.
 const getNews = cache(async (folder: string, slug: string) => {
   const date = dayjs(folder).format("YYYY-MM-DD");
-  const { data } = await API.get(`/news/${date}/${slug}`);
-  return (data?.id ? data : null) as INews | null;
+  return fetchDetail<INews>(`/news/${date}/${slug}`, (data) => !!data?.id);
 });
 
 export const generateMetadata = async (props: INewsPage) => {

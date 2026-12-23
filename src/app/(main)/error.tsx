@@ -46,8 +46,7 @@ export default function Error({
             Bir hata oluştu
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400 mb-2">
-            {error.message ||
-              "Bir hata oluştu. Lütfen daha sonra tekrar deneyin."}
+            Sayfa şu an yüklenemedi. Lütfen birazdan tekrar deneyin.
           </p>
           {error.digest && (
             <p className="text-sm text-gray-500 dark:text-gray-500 mt-2">

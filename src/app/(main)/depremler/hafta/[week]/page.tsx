@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
-import API from "@/utils/api/apiConfig";
+import { fetchDetail } from "@/utils/api/fetchDetail";
 import SeoData from "@/utils/helpers/seo";
 import Breadcrumb from "@/components/theme/Breadcrumb";
 import DailyBars from "@/components/elements/province/DailyBars";
@@ -21,8 +21,7 @@ interface IWeeklyPage {
 
 const getReport = cache(async (week: string) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(week)) return null;
-  const { data } = await API.get(`/reports/weekly/${week}`);
-  return (data?.type === "weekly" ? data : null) as IWeeklyReport | null;
+  return fetchDetail<IWeeklyReport>(`/reports/weekly/${week}`, (data) => data?.type === "weekly");
 });
 
 const range = (r: IWeeklyReport) =>

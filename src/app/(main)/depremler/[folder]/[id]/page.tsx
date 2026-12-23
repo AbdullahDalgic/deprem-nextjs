@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import Link from "next/link";
-import API from "@/utils/api/apiConfig";
+import { fetchDetail } from "@/utils/api/fetchDetail";
 import dayjs from "dayjs";
 import Zoom from "react-medium-image-zoom";
 import LastNewsRightBar from "@/components/elements/news/LastNewsRightBar";
@@ -40,8 +40,10 @@ interface IEarthquakePage {
 
 // generateMetadata ve sayfa aynı isteği paylaşır: API'ye tek istek, görüntüleme tek sayılır.
 const getEarthquake = cache(async (folder: string, id: string) => {
-  const { data } = await API.get(`/earthquakes/${folder}/${id}`);
-  return (data?.id || data?.eventId ? data : null) as (IEarthquake & Record<string, any>) | null;
+  return fetchDetail<IEarthquake & Record<string, any>>(
+    `/earthquakes/${folder}/${id}`,
+    (data) => !!(data?.id || data?.eventId)
+  );
 });
 
 export async function generateMetadata({ params }: IEarthquakePage) {

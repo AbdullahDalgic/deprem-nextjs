@@ -4,6 +4,7 @@ import dayjs from "dayjs";
 import "dayjs/locale/tr";
 import { notFound } from "next/navigation";
 import API from "@/utils/api/apiConfig";
+import { fetchDetail } from "@/utils/api/fetchDetail";
 import SeoData from "@/utils/helpers/seo";
 import Breadcrumb from "@/components/theme/Breadcrumb";
 import EarthquakeTable from "@/components/elements/EarthquakeTable";
@@ -29,8 +30,7 @@ interface IProvincePage {
 // generateMetadata ve sayfa aynı isteği paylaşır.
 const getSummary = cache(async (slug: string) => {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
-  const { data } = await API.get(`/provinces/${slug}`);
-  return (data?.province?.slug ? data : null) as IProvinceSummary | null;
+  return fetchDetail<IProvinceSummary>(`/provinces/${slug}`, (data) => !!data?.province?.slug);
 });
 
 const getEarthquakes = cache(async (slug: string) => {

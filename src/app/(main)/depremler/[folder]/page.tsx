@@ -1,7 +1,7 @@
 import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import API from "@/utils/api/apiConfig";
+import { fetchDetail } from "@/utils/api/fetchDetail";
 import SeoData from "@/utils/helpers/seo";
 import Breadcrumb from "@/components/theme/Breadcrumb";
 import HourlyBars from "@/components/elements/report/HourlyBars";
@@ -22,8 +22,7 @@ interface IDailyPage {
 // /depremler/2026-12-22 ve /depremler/bugun. Deprem detayı /depremler/{tarih}/{id} bu klasörün altında.
 const getReport = cache(async (folder: string) => {
   if (folder !== "bugun" && !/^\d{4}-\d{2}-\d{2}$/.test(folder)) return null;
-  const { data } = await API.get(`/reports/daily/${folder}`);
-  return (data?.type === "daily" ? data : null) as IDailyReport | null;
+  return fetchDetail<IDailyReport>(`/reports/daily/${folder}`, (data) => data?.type === "daily");
 });
 
 const title = (r: IDailyReport, isToday: boolean) =>
