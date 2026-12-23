@@ -41,7 +41,7 @@ export default function PrivacyPolicy() {
             </h1>
             <div className="flex items-center justify-center gap-2 text-gray-600 dark:text-gray-400">
               <RiCalendarLine className="text-lg" />
-              <span className="font-medium">Son güncelleme: 22 Aralık 2026</span>
+              <span className="font-medium">Son güncelleme: 23 Aralık 2026</span>
             </div>
           </div>
 
@@ -50,7 +50,7 @@ export default function PrivacyPolicy() {
             <div className="px-6 md:px-8 py-8 md:py-10">
               <div className="prose prose-lg dark:prose-invert max-w-none">
                 <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
-                  Bu politika; deprem.wiki web sitesini, Deprem Wiki mobil uygulamasını (Android ve iOS) ve tarayıcı eklentimizi kullandığınızda hangi verilerin toplandığını, neden toplandığını ve kimlerle paylaşıldığını açıklar. Hizmetlerimizi kullanmak için üyelik gerekmez; adınızı, telefon numaranızı veya e-posta adresinizi istemeyiz.
+                  Bu politika; deprem.wiki web sitesini, Deprem Wiki mobil uygulamasını (Android ve iOS) ve tarayıcı eklentimizi kullandığınızda hangi verilerin toplandığını, neden toplandığını ve kimlerle paylaşıldığını açıklar. Hizmetlerimizi kullanmak için üyelik gerekmez; adınızı, telefon numaranızı veya e-posta adresinizi istemeyiz. Kanal yöneticilerinin verdiği Google izinlerini <a href="#youtube" className="text-primary underline">YouTube bölümünde</a> açıklıyoruz.
                 </p>
 
                 <div className="space-y-8">
@@ -157,6 +157,37 @@ export default function PrivacyPolicy() {
                     </ul>
                     <p className="text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
                       Bunların dışında verileriniz yalnızca yasal bir zorunluluk olduğunda yetkili kurumlarla paylaşılır.
+                    </p>
+                  </section>
+
+                  <section id="youtube" className="scroll-mt-24 space-y-4 text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                    <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                      4.1. Deprem Wiki YouTube kanalı ve Google izinleri
+                    </h2>
+                    <p>
+                      Deprem Wiki, deprem bültenlerini @depremwiki kanalına yüklemek için YouTube API Hizmetlerini kullanır.
+                      Yalnızca kanal yöneticisi Google hesabını bağlar. Deprem haberlerini takip eden ziyaretçilerden Google hesabına erişim izni istemeyiz.
+                    </p>
+                    <p>
+                      <strong>Hangi verilere erişiyoruz?</strong> Salt okunur erişim izniyle (youtube.readonly) kanal kimliğini kontrol ederek doğru kanala bağlandığımızı doğrular, yüklediğimiz videoların işlenme ve görünürlük durumunu sorgularız.
+                      Video yükleme izniyle (youtube.upload) yöneticinin YouTube için onayladığı videoyu başlığı, açıklaması, kategorisi ve görünürlük ayarıyla Google’a göndeririz.
+                    </p>
+                    <p>
+                      <strong>Kimlerle paylaşıyoruz?</strong> Yöneticiye Telegram üzerinden video önizlemesini ve açıklamasını, yükleme sonrasında da YouTube bağlantısını ve işlem sonucunu iletiriz.
+                      Google erişim ve yenileme anahtarlarını Telegram’a göndermeyiz. Google’dan aldığımız kanal ve video verilerini reklam veya profil oluşturma amacıyla kullanmayız.
+                    </p>
+                    <p>
+                      <strong>Verileri nasıl saklıyoruz?</strong> Her yüklemede yeniden oturum açılmadan erişimi yenileyebilmek için erişim ve yenileme anahtarlarını kanal kimliğiyle birlikte sunucuda şifreli olarak saklarız.
+                      Aynı videonun tekrar gönderilmesini önlemek için video kimliğini ve yayın durumunu veritabanına kaydederiz. Video kaydının oluşturulmasından 28 gün sonraki ilk bakımda YouTube’a ait video kimliğini, onay ve yayın bilgilerini sileriz.
+                    </p>
+                    <p>
+                      <strong>Erişimi nasıl kaldırabilirsiniz?</strong> Kanal yöneticisi <a className="text-primary underline" href="https://myaccount.google.com/connections">Google Hesabı bağlantılarından</a> Deprem Wiki erişimini kaldırabilir.
+                      Sunucumuz günde iki kez bağlantıyı kontrol eder. Google yenileme izninin geçersiz olduğunu bildirdiğinde kayıtlı anahtarları, kanal kimliğini ve YouTube yayın bilgilerini sileriz.
+                      Bu işlem YouTube’daki videoları veya Telegram’daki mesajları silmez. Sunucumuzdaki yetkilendirme ve yayın kayıtlarının silinmesi için {EMAIL_LINK} adresine yazabilirsiniz.
+                      Yüklediğiniz videoları YouTube Studio üzerinden yönetebilirsiniz.
+                    </p>
+                    <p>
+                      Google’ın verileri nasıl işlediğini <a className="text-primary underline" href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a> üzerinden inceleyebilirsiniz.
                     </p>
                   </section>
 

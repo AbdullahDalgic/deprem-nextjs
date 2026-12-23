@@ -35,7 +35,7 @@ export default function TermsOfUse() {
             </h1>
             <div className="flex items-center justify-center gap-2 text-gray-600 dark:text-gray-400">
               <RiCalendarLine className="text-lg" />
-              <span className="font-medium">Son güncelleme: 22 Aralık 2026</span>
+              <span className="font-medium">Son güncelleme: 23 Aralık 2026</span>
             </div>
           </div>
 
@@ -54,6 +54,11 @@ export default function TermsOfUse() {
                     </h2>
                     <p className="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
                       Deprem Wiki, deprem haberleri ve analizlerine anlık olarak erişim sağlamayı amaçlayan bir platformdur. Sağlanan bilgiler genel bilgilendirme amaçlıdır ve yalnızca kullanıcıları deprem faaliyetleri hakkında bilgilendirmek amacıyla sunulmaktadır.
+                    </p>
+                    <p className="mt-4 text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                      Deprem Wiki, onaylanan deprem bültenlerini kendi kanalına yüklemek için YouTube API Hizmetlerini kullanır.
+                      Bu özelliği kullanan kanal yöneticileri <a className="text-primary underline" href="https://www.youtube.com/t/terms">YouTube Hizmet Şartları</a> ile bağlı olmayı kabul eder.
+                      Google hesabına verilen izinler ve veri kullanımı <a className="text-primary underline" href="/sayfalar/gizlilik-politikasi#youtube">Gizlilik Politikamızda</a> açıklanmıştır.
                     </p>
                   </section>
 
