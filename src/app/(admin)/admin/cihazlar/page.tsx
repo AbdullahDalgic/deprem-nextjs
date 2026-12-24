@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { apiGetDevices, Device } from "@/utils/endpoints/device";
 import { LaravelPaginationType } from "@/utils/interfaces/api";
-import dayjs from "dayjs";
+import { formatTr } from "@/utils/helpers/date";
 import { HiOutlineDeviceMobile, HiOutlineGlobeAlt, HiOutlineInformationCircle } from "react-icons/hi";
 
 export default function AdminCihazlar() {
@@ -67,7 +67,7 @@ export default function AdminCihazlar() {
                     </div>
                   </td>
                   <td className="px-8 py-5 text-slate-400 text-xs">
-                    {dayjs((device as any).created_at).format("DD.MM.YYYY HH:mm")}
+                    {formatTr((device as any).created_at, "DD.MM.YYYY HH:mm")}
                   </td>
                   <td className="px-8 py-5">
                     <div className="flex justify-center">

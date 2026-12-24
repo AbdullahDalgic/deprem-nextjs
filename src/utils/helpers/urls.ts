@@ -1,4 +1,5 @@
 import dayjs from "dayjs";
+import { formatTr } from "./date";
 import { IEarthquake } from "../interfaces/earthquakes";
 import { INews } from "../interfaces/news";
 import { API_URL, SITE_URL } from "../constants";
@@ -61,7 +62,7 @@ export const generateWeeklyReportLink = (monday: string) => `/depremler/hafta/${
 export const generateProvinceLink = (slug: string) => `/depremler/il/${slug}`;
 
 export const generateNewsLink = (news: INews) => {
-  const folder = dayjs(news?.created_at).format("YYYY-MM-DD");
+  const folder = formatTr(news?.created_at, "YYYY-MM-DD");
   return `/haberler/${folder}/${news?.slug}`;
 };
 

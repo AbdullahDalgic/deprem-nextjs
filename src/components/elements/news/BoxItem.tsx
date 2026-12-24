@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import dayjs from "dayjs";
+import { formatTr } from "@/utils/helpers/date";
 import { INews } from "@/utils/interfaces/news";
 import { PiEyesFill } from "react-icons/pi";
 import { FaRegCommentDots } from "react-icons/fa";
@@ -45,14 +45,14 @@ const BoxItem = ({ news }: IBoxItem) => {
             dateTime={news.created_at}
             className="text-xs font-medium text-gray-500 dark:text-gray-400"
           >
-            {dayjs(news.created_at).format("DD MMMM YYYY")}
+            {formatTr(news.created_at, "DD MMMM YYYY")}
           </time>
           <span className="text-gray-300 dark:text-gray-600">•</span>
           <time
             dateTime={news.created_at}
             className="text-xs font-medium text-gray-500 dark:text-gray-400"
           >
-            {dayjs(news.created_at).format("HH:mm")}
+            {formatTr(news.created_at, "HH:mm")}
           </time>
           <span className="text-gray-300 dark:text-gray-600">•</span>
           <span className="text-xs font-medium text-gray-500 dark:text-gray-400">

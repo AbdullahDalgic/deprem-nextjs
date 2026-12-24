@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import dayjs from "dayjs";
+import { formatTr } from "@/utils/helpers/date";
 import API from "@/utils/api/apiConfig";
 import { INews } from "@/utils/interfaces/news";
 import { generateImageUrl, generateNewsLink } from "@/utils/helpers/urls";
@@ -78,7 +78,7 @@ const LastNewsRightBar = () => {
                 </div>
                 <div className="flex-1 min-w-0 flex flex-col justify-center gap-0.5">
                   <time className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-                    {dayjs(item?.created_at).format("DD MMMM YYYY")}
+                    {formatTr(item?.created_at, "DD MMMM YYYY")}
                   </time>
                   <h5 className="text-sm font-semibold text-gray-900 dark:text-white line-clamp-2 group-hover:text-primary transition-colors leading-tight">
                     {item?.title}

@@ -1,6 +1,5 @@
 import Link from "next/link";
-import dayjs from "dayjs";
-import "dayjs/locale/tr";
+import { formatTr } from "@/utils/helpers/date";
 import { generateNewsLink } from "@/utils/helpers/urls";
 import { IProvinceSwarm } from "@/utils/interfaces/provinces";
 
@@ -11,7 +10,7 @@ interface ISwarmBanner {
 
 /** İl sayfasının en üstünde, onaylanmış ve sürmekte olan deprem dizisi için uyarı bandı. */
 export default function SwarmBanner({ swarm, locative }: ISwarmBanner) {
-  const since = dayjs(swarm.started_at).locale("tr").format("D MMMM HH:mm");
+  const since = formatTr(swarm.started_at, "D MMMM HH:mm");
   const heading =
     swarm.type === "aftershock"
       ? `${locative} artçı depremler sürüyor`

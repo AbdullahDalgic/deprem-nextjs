@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { INews } from "@/utils/interfaces/news";
 import { LaravelPaginationType } from "@/utils/interfaces/api";
-import dayjs from "dayjs";
+import { formatTr } from "@/utils/helpers/date";
 import { CiLink } from "react-icons/ci";
 import { HiViewGrid } from "react-icons/hi";
 import { FaRegImages } from "react-icons/fa";
@@ -94,7 +94,7 @@ export default function AdminHaberler() {
                   <td className="px-6 py-4">
                     <span className="bg-slate-100 px-2 py-1 rounded text-xs font-bold">{news.views}</span>
                   </td>
-                  <td className="px-6 py-4 text-xs">{dayjs(news.created_at).format("DD.MM.YYYY HH:mm")}</td>
+                  <td className="px-6 py-4 text-xs">{formatTr(news.created_at, "DD.MM.YYYY HH:mm")}</td>
                   <td className="px-6 py-4 text-center">
                     <div className="flex items-center justify-center gap-2">
                       <a href={generateNewsLink(news)} target="_blank" className="p-2 hover:bg-blue-50 text-blue-600 rounded-lg transition-colors border border-blue-100" title="Siteye Git"><CiLink size={18} /></a>

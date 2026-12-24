@@ -1,6 +1,7 @@
 import { cache } from "react";
 import Link from "next/link";
 import dayjs from "dayjs";
+import { formatTr } from "@/utils/helpers/date";
 import "dayjs/locale/tr";
 import { notFound } from "next/navigation";
 import API from "@/utils/api/apiConfig";
@@ -269,7 +270,7 @@ export default async function ProvinceHub({ params }: IProvincePage) {
                         >
                           {n.title}
                           <span className="block text-xs text-gray-500">
-                            {when(n.created_at, "D MMMM YYYY")}
+                            {formatTr(n.created_at, "D MMMM YYYY")}
                           </span>
                         </Link>
                       </li>

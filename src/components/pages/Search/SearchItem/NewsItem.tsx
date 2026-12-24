@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import dayjs from "dayjs";
+import { formatTr } from "@/utils/helpers/date";
 import { INews } from "@/utils/interfaces/news";
 import { generateImageUrl, generateNewsLink } from "@/utils/helpers/urls";
 
@@ -38,7 +38,7 @@ const NewsItem = ({ news }: ISearchItem) => {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-              {dayjs(news?.created_at).format("DD MMMM YYYY")}
+              {formatTr(news?.created_at, "DD MMMM YYYY")}
             </span>
             <span className="text-xs text-gray-400 dark:text-gray-600">•</span>
             <span className="text-xs text-primary font-medium">Haber</span>

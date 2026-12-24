@@ -4,6 +4,7 @@ import { RiEarthquakeLine } from "react-icons/ri";
 import { TbWaveSawTool } from "react-icons/tb";
 import { FaMapMarkerAlt } from "react-icons/fa";
 import dayjs from "dayjs";
+import { parseTr } from "@/utils/helpers/date";
 import Link from "next/link";
 import { generateEarthquakeLink } from "@/utils/helpers/urls";
 
@@ -28,7 +29,7 @@ export default function HeroStats({ earthquakes, last24h }: HeroStatsProps) {
 
   const last24Hours = last24h
     ? last24h.count
-    : earthquakes.filter((eq) => dayjs().diff(dayjs(eq.eventDate), "hour") < 24).length;
+    : earthquakes.filter((eq) => dayjs().diff(parseTr(eq.eventDate), "hour") < 24).length;
 
   const stats = [
     {

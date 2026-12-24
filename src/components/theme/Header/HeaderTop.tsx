@@ -1,5 +1,5 @@
 import React from "react";
-import dayjs from "dayjs";
+import { formatTr } from "@/utils/helpers/date";
 import { FaCalendarAlt } from "react-icons/fa";
 import { APP_LINKS, APP_SOCIALS } from "@/utils/constants/links";
 import ImageButton from "@/components/elements/ImageButton";
@@ -13,7 +13,7 @@ export default function HeaderTop() {
             <div className="flex items-center gap-2">
               <FaCalendarAlt className="text-primary-400 dark:text-primary-500" />
               <span className="text-gray-200 dark:text-gray-300 text-sm sm:text-base font-medium">
-                {dayjs().format("MMMM D, YYYY")}
+                {formatTr(new Date(), "MMMM D, YYYY")}
               </span>
             </div>
           </div>

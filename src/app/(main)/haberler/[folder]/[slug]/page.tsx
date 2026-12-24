@@ -3,6 +3,7 @@ import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import Link from "next/link";
 import { fetchDetail } from "@/utils/api/fetchDetail";
 import dayjs from "dayjs";
+import { formatTr } from "@/utils/helpers/date";
 import Zoom from "react-medium-image-zoom";
 import SeoData from "@/utils/helpers/seo";
 import ShareLeftSide from "@/components/elements/share/ShareLeftSide";
@@ -11,7 +12,7 @@ import LastNewsRightBar from "@/components/elements/news/LastNewsRightBar";
 import EarthquakeDataTableMini from "@/components/elements/earthquake/EarthquakeDetailTableMini";
 import Breadcrumb from "@/components/theme/Breadcrumb";
 import { INews } from "@/utils/interfaces/news";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   absoluteUrl,
   generateEarthquakeLink,
@@ -34,7 +35,20 @@ interface INewsPage {
 // generateMetadata ve sayfa aynı isteği paylaşır: API'ye tek istek, görüntüleme tek sayılır.
 const getNews = cache(async (folder: string, slug: string) => {
   const date = dayjs(folder).format("YYYY-MM-DD");
-  return fetchDetail<INews>(`/news/${date}/${slug}`, (data) => !!data?.id);
+  const fetchNews = (day: string) =>
+    fetchDetail<INews>(`/news/${day}/${slug}`, (data) => !!data?.id);
+
+  const news = await fetchNews(date);
+  if (news || !dayjs(folder).isValid()) return news;
+
+  // Linkler eskiden ziyaretçinin saat dilimiyle üretiliyordu; tarihi bir gün kaymış adresler
+  // paylaşılmış olabilir. Haber komşu günde varsa doğru adrese yönlendir.
+  for (const offset of [1, -1]) {
+    const shifted = await fetchNews(dayjs(folder).add(offset, "day").format("YYYY-MM-DD"));
+    if (shifted) permanentRedirect(generateNewsLink(shifted));
+  }
+
+  return null;
 });
 
 export const generateMetadata = async (props: INewsPage) => {
@@ -167,11 +181,11 @@ export default async function NewsDetail(props: INewsPage) {
                       <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                         <i className="far fa-calendar-alt text-primary"></i>
                         <time dateTime={data.created_at} className="font-medium">
-                          {dayjs(data.created_at).format("DD MMMM YYYY")}
+                          {formatTr(data.created_at, "DD MMMM YYYY")}
                         </time>
                         <span className="text-gray-400 dark:text-gray-600">•</span>
                         <time dateTime={data.created_at} className="font-medium">
-                          {dayjs(data.created_at).format("HH:mm")}
+                          {formatTr(data.created_at, "HH:mm")}
                         </time>
                       </div>
                       <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
