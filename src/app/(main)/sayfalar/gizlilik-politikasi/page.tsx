@@ -41,7 +41,7 @@ export default function PrivacyPolicy() {
             </h1>
             <div className="flex items-center justify-center gap-2 text-gray-600 dark:text-gray-400">
               <RiCalendarLine className="text-lg" />
-              <span className="font-medium">Son güncelleme: 23 Aralık 2026</span>
+              <span className="font-medium">Son güncelleme: 24 Aralık 2026</span>
             </div>
           </div>
 
@@ -185,6 +185,12 @@ export default function PrivacyPolicy() {
                       Sunucumuz günde iki kez bağlantıyı kontrol eder. Google yenileme izninin geçersiz olduğunu bildirdiğinde kayıtlı anahtarları, kanal kimliğini ve YouTube yayın bilgilerini sileriz.
                       Bu işlem YouTube’daki videoları veya Telegram’daki mesajları silmez. Sunucumuzdaki yetkilendirme ve yayın kayıtlarının silinmesi için {EMAIL_LINK} adresine yazabilirsiniz.
                       Yüklediğiniz videoları YouTube Studio üzerinden yönetebilirsiniz.
+                    </p>
+                    <p>
+                      <strong>Sınırlı kullanım:</strong> Deprem Wiki, Google API’lerinden aldığı bilgileri <a className="text-primary underline" href="https://developers.google.com/terms/api-services-user-data-policy">Google API Hizmetleri Kullanıcı Verileri Politikası</a>’na ve bu politikadaki Sınırlı Kullanım (Limited Use) şartlarına uygun olarak kullanır.
+                    </p>
+                    <p lang="en">
+                      Deprem Wiki&apos;s use of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.
                     </p>
                     <p>
                       Google’ın verileri nasıl işlediğini <a className="text-primary underline" href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a> üzerinden inceleyebilirsiniz.

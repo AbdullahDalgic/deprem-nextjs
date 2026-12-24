@@ -7,6 +7,12 @@ import UAParser from "ua-parser-js";
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl || {};
 
+  // Next.js'in kendi dosyalarına dokunma: sayfa JS dosyalarının yolunda da
+  // "/gizlilik-politikasi" geçtiği için aşağıdaki yönlendirmeler sayfayı bozuyordu.
+  if (pathname.startsWith("/_next/")) {
+    return NextResponse.next();
+  }
+
   // Admin Koruması
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     const token = request.cookies.get("auth-token")?.value;
