@@ -1,3 +1,4 @@
+import AdSlot from "@/components/elements/ads/AdSlot";
 import { cache } from "react";
 import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import Link from "next/link";
@@ -271,6 +272,8 @@ export default async function NewsDetail(props: INewsPage) {
                         )}
                       </div>
                     )}
+
+                    <AdSlot placement="detail" className="mt-8" />
 
                     {swarmProvinceUrl && (
                       <Link

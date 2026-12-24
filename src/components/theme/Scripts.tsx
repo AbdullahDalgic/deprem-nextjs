@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Script from "next/script";
+import { ADSENSE } from "@/utils/constants";
 
 const Scripts = () => {
   const [loading, setLoading] = React.useState(true);
@@ -35,7 +36,7 @@ const Scripts = () => {
 
       <Script
         async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6835841367939489"
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`}
         crossOrigin="anonymous"
       />
       <Script

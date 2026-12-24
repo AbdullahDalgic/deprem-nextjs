@@ -1,3 +1,4 @@
+import AdSlot from "@/components/elements/ads/AdSlot";
 import { cache } from "react";
 import Link from "next/link";
 import dayjs from "dayjs";
@@ -201,6 +202,7 @@ export default async function ProvinceHub({ params }: IProvincePage) {
                   {locative} kayıtlı deprem yok.
                 </p>
               )}
+              <AdSlot placement="list" className="mt-6" />
             </main>
 
             <StickyAside className="col-span-12 lg:col-span-4 space-y-6">

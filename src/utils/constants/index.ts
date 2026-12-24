@@ -39,3 +39,14 @@ export const LOGO = {
 };
 
 export const PAGINATION_LIMIT = 9;
+
+/** AdSense reklam birimleri; sayfa türleri raporda ayrı görünsün diye birimler ayrı. */
+export const ADSENSE = {
+  client: "ca-pub-6835841367939489",
+  slots: {
+    /** web_icerik: deprem ve haber detayı */
+    detail: "1190832009",
+    /** web_liste: il sayfaları */
+    list: "7125684969",
+  },
+};

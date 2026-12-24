@@ -1,3 +1,4 @@
+import AdSlot from "@/components/elements/ads/AdSlot";
 import { cache } from "react";
 import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import Link from "next/link";
@@ -251,6 +252,9 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
                       </h3>
                       <EarthquakeDataTableMini earthquake={data} />
                     </div>
+
+                    {/* Deprem bilgilerinin altında: reklam, bilginin önüne geçmesin. */}
+                    <AdSlot placement="detail" className="mt-8" />
                   </div>
 
                   {/* Alt Kısım - Tags ve Share */}
