@@ -8,9 +8,10 @@ import { callTool, hasTool, TOOLS } from "./tools";
 const MODERN = "2026-07-28";
 const LEGACY = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const META = "io.modelcontextprotocol";
-const SERVER_INFO = { name: "deprem-wiki", title: "Deprem Wiki", version: "1.0.0" };
+const SERVER_INFO = { name: "deprem-wiki", title: "Deprem Wiki", version: "1.1.0" };
 const INSTRUCTIONS =
   "Türkiye ve çevresindeki depremler (kaynak: Kandilli Rasathanesi). Zamanlar Türkiye saatidir (+03:00). " +
+  "Bugünün tarihinden emin değilseniz get_daily_summary'yi tarihsiz çağırın; yanıttaki date bugündür. " +
   "Büyüklük ve konum sonradan revize edilebilir. Deprem Wiki resmî bir kurum ya da erken uyarı sistemi değildir; " +
   "hasar ve acil durum bilgisi için AFAD'a yönlendirin. Yanıtta depremin url alanını kaynak gösterin.";
 const CACHE = { ttlMs: 3600000, cacheScope: "public" };

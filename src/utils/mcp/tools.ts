@@ -3,6 +3,7 @@ import { isoTr } from "@/utils/helpers/date";
 import { generateEarthquakeLink, generateNewsLink, generateProvinceLink } from "@/utils/helpers/urls";
 import { IEarthquake } from "@/utils/interfaces/earthquakes";
 import { IProvinceSummary } from "@/utils/interfaces/provinces";
+import { IDailyReport, IReportQuake } from "@/utils/interfaces/reports";
 
 /** Modelin okuyup düzeltebileceği hata; araç sonucu isError olarak döner. */
 export class ToolError extends Error {}
@@ -25,6 +26,7 @@ async function api<T>(path: string, notFoundMessage: string): Promise<T> {
     throw new ToolError("Deprem verisine şu anda ulaşılamıyor, biraz sonra yeniden deneyin.");
   }
   if (res.status === 404) throw new ToolError(notFoundMessage);
+  if (res.status === 422) throw new ToolError("Süzgeç geçersiz. İl için Türkiye'nin 81 ilinden birinin adını verin.");
   if (!res.ok) throw new ToolError(`Deprem verisi alınamadı (HTTP ${res.status}), biraz sonra yeniden deneyin.`);
   return res.json();
 }
@@ -53,7 +55,18 @@ const provinceSlug = (args: Args) => {
     .replace(/^-|-$/g, "");
 };
 
-const quake = (e: IEarthquake) => ({
+/** "YYYY-AA-GG"; verilmemişse undefined. 2026-02-31 gibi olmayan günler reddedilir. */
+const day = (args: Args, key: string) => {
+  const value = args[key];
+  if (value === undefined || value === null) return undefined;
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const date = new Date(`${value}T00:00:00Z`);
+    if (!Number.isNaN(date.getTime()) && date.toISOString().startsWith(value)) return value;
+  }
+  throw new ToolError(`"${key}" YYYY-AA-GG biçiminde geçerli bir tarih olmalı (ör. 2026-12-24).`);
+};
+
+const quake = (e: IEarthquake | IReportQuake) => ({
   id: e.eventId,
   magnitude: Number(e.magnitude),
   depth_km: Number(e.depth),
@@ -62,7 +75,7 @@ const quake = (e: IEarthquake) => ({
   province: e.province ?? null,
   latitude: Number(e.lat),
   longitude: Number(e.lng),
-  url: SITE_URL + generateEarthquakeLink(e),
+  url: SITE_URL + generateEarthquakeLink(e as IEarthquake),
 });
 
 const limitSchema = {
@@ -113,6 +126,42 @@ export const TOOLS = [
     },
     annotations,
   },
+  {
+    name: "search_earthquakes",
+    title: "Deprem arama",
+    description:
+      "Depremleri tarih aralığı, en küçük büyüklük ve ile göre süzer; total eşleşen tüm kayıtların sayısıdır. Ör. geçen haftanın 4 ve üzeri depremleri ya da bir ildeki en büyük depremler (sort: magnitude). Kayıtlar Ocak 2024'te başlar.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        from: { type: "string", format: "date", description: "İlk gün (dahil), YYYY-AA-GG, Türkiye saati" },
+        to: { type: "string", format: "date", description: "Son gün (dahil), YYYY-AA-GG, Türkiye saati" },
+        min_magnitude: { type: "number", minimum: 0, maximum: 10, description: "En küçük büyüklük (dahil)" },
+        province: { type: "string", maxLength: 50, description: 'İl adı, ör. "Van". Verilmezse deniz ve yurt dışı dahil tümü' },
+        sort: {
+          type: "string",
+          enum: ["date", "magnitude"],
+          default: "date",
+          description: "date: yeniden eskiye, magnitude: büyükten küçüğe",
+        },
+        limit: limitSchema,
+      },
+      additionalProperties: false,
+    },
+    annotations,
+  },
+  {
+    name: "get_daily_summary",
+    title: "Günlük özet",
+    description:
+      "Bir günün deprem sayısını, en büyük depremlerini ve en hareketli illerini verir. Tarih verilmezse bugün; complete false ise gün henüz bitmemiştir.",
+    inputSchema: {
+      type: "object",
+      properties: { date: { type: "string", format: "date", description: "YYYY-AA-GG, Türkiye saati" } },
+      additionalProperties: false,
+    },
+    annotations,
+  },
 ];
 
 const HANDLERS: Record<string, (args: Args) => Promise<object>> = {
@@ -148,6 +197,48 @@ const HANDLERS: Record<string, (args: Args) => Promise<object>> = {
       source: SOURCE,
       ...quake(data),
       news_url: data.news ? SITE_URL + generateNewsLink(data.news) : null,
+    };
+  },
+
+  async search_earthquakes(args) {
+    const from = day(args, "from");
+    const to = day(args, "to");
+    if (from && to && from > to) throw new ToolError('"from", "to" tarihinden sonra olamaz.');
+    const min = args.min_magnitude ?? undefined;
+    if (min !== undefined && (typeof min !== "number" || !(min >= 0 && min <= 10))) {
+      throw new ToolError('"min_magnitude" 0 ile 10 arasında bir sayı olmalı.');
+    }
+    const sort = args.sort ?? "date";
+    if (sort !== "date" && sort !== "magnitude") throw new ToolError('"sort" date ya da magnitude olmalı.');
+    const limit = integer(args, "limit", 1, 100, 20);
+
+    const query = new URLSearchParams({ sort, limit: String(limit) });
+    if (from) query.set("from", from);
+    if (to) query.set("to", to);
+    if (min !== undefined) query.set("min_magnitude", String(min));
+    if (args.province !== undefined && args.province !== null) query.set("province", provinceSlug(args));
+
+    const page = await api<{ data: IEarthquake[]; total: number }>(`/earthquakes_list?${query}`, "Deprem bulunamadı.");
+    return { source: SOURCE, total: page.total, returned: page.data.length, earthquakes: page.data.map(quake) };
+  },
+
+  async get_daily_summary(args) {
+    const date = day(args, "date");
+    const r = await api<IDailyReport>(
+      `/reports/daily/${date ?? "bugun"}`,
+      "Bu tarih için kayıt yok. Kayıtlar Ocak 2024'te başlar; gelecek tarih verilemez."
+    );
+    return {
+      source: SOURCE,
+      date: r.date,
+      complete: r.complete,
+      until: r.until,
+      total: r.total,
+      largest: r.largest.slice(0, 5).map(quake),
+      most_active_provinces: r.provinces
+        .slice(0, 5)
+        .map((p) => ({ name: p.name, count: p.count, max_magnitude: p.max, url: SITE_URL + generateProvinceLink(p.slug) })),
+      url: `${SITE_URL}/depremler/${r.date}`,
     };
   },
 };

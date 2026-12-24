@@ -124,7 +124,7 @@ export default function Developers() {
                         </h3>
                         <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300 ml-6">
                           <li className="list-disc">JSON yanıt, anahtar gerekmez</li>
-                          <li className="list-disc">Sayfalama ve il bazında listeleme</li>
+                          <li className="list-disc">Tarih, büyüklük ve il süzgeçleri; sayfalama</li>
                           <li className="list-disc">
                             <strong>eventDate</strong> Türkiye saatidir (UTC+03:00) ve saat dilimi içermez
                           </li>
@@ -141,7 +141,7 @@ export default function Developers() {
                           Yapay zekâ asistanları için MCP
                         </h3>
                         <p className="text-sm text-gray-700 dark:text-gray-300 mb-2">
-                          MCP destekleyen asistanlar son depremleri, il özetlerini ve deprem ayrıntılarını doğrudan sorgulayabilir. Sunucu salt okunurdur, anahtar gerekmez.
+                          MCP destekleyen asistanlar son depremleri, günlük ve il özetlerini doğrudan sorgulayabilir; tarihe ve büyüklüğe göre arama yapabilir. Sunucu salt okunurdur, anahtar gerekmez.
                         </p>
                         <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">{`${SITE_URL}/mcp`}</code>
                       </div>
