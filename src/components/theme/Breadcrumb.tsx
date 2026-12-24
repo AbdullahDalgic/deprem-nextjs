@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Script from "next/script";
+import { SITE_URL } from "@/utils/constants";
+import { absoluteUrl } from "@/utils/helpers/urls";
 import { RiHomeLine, RiArrowRightSLine } from "react-icons/ri";
 
 interface BreadcrumbProps {
@@ -15,42 +16,23 @@ export default function Breadcrumb({
   breadcrumbPostUrl,
   breadcrumbPostTitle,
 }: BreadcrumbProps) {
+  // Sıra numaraları atlamasın ve adresler mutlak olsun; adresi olmayan basamak adresle yazılmaz.
+  const crumbs = [
+    { name: "Deprem Wiki", url: SITE_URL as string | undefined },
+    { name: breadcrumbCategory, url: breadcrumbCategoryLink },
+    { name: breadcrumbPostTitle, url: breadcrumbPostUrl },
+  ].filter((c) => c.name);
+
   const jsonData = {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        item: {
-          "@id": "https://deprem.wiki",
-          name: "Deprem Wiki",
-        },
-      },
-    ],
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      ...(c.url ? { item: absoluteUrl(c.url) } : {}),
+    })),
   };
-
-  if (breadcrumbCategory) {
-    jsonData.itemListElement.push({
-      "@type": "ListItem",
-      position: 2,
-      item: {
-        "@id": breadcrumbCategoryLink || "#",
-        name: breadcrumbCategory,
-      },
-    });
-  }
-
-  if (breadcrumbPostTitle) {
-    jsonData.itemListElement.push({
-      "@type": "ListItem",
-      position: 3,
-      item: {
-        "@id": breadcrumbPostUrl || "#",
-        name: breadcrumbPostTitle,
-      },
-    });
-  }
 
   return (
     <div className="breadcrumb-area bg-white/60 dark:bg-gray-900/60 backdrop-blur-[2px] border-b border-gray-200/40 dark:border-gray-800/40">

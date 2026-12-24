@@ -41,11 +41,6 @@ const jsonLdMobileApp = {
   name: APP_NAME,
   operatingSystem: "iOS, Android",
   applicationCategory: "NewsApplication",
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.8",
-    reviewCount: "1000",
-  },
   isAccessibleForFree: true,
   license: "https://opensource.org/licenses",
   offers: {

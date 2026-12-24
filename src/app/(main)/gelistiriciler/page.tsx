@@ -1,5 +1,5 @@
 import Breadcrumb from "@/components/theme/Breadcrumb";
-import { SITE_URL, EMAIL } from "@/utils/constants";
+import { API_URL, SITE_URL } from "@/utils/constants";
 import SeoData from "@/utils/helpers/seo";
 import {
   RiCodeSSlashLine,
@@ -15,7 +15,7 @@ import ShowMail from "@/components/pages/Contact/ShowMail";
 export const generateMetadata = async () => {
   return SeoData({
     title: "Geliştiriciler - Deprem Wiki",
-    description: "Deprem Wiki API ve geliştirici kaynakları. Deprem verilerine erişmek için API ve webhook talepleri ile bizimle iletişime geçin.",
+    description: "Deprem Wiki API ve geliştirici kaynakları. Deprem verilerine erişmek için açık API, OpenAPI belgesi ve MCP sunucusu.",
     url: `${SITE_URL}/gelistiriciler`,
   });
 };
@@ -81,7 +81,7 @@ export default function Developers() {
                       API ve Webhook Erişimi
                     </h2>
                     <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
-                      Deprem verilerine erişmek isteyen geliştiriciler, API ve webhook talepleri ile bizimle iletişime geçebilir. Bu sayede, kendi uygulamalarında bu değerli bilgileri kullanabilirler.
+                      Deprem verilerini aşağıdaki uçlardan okuyabilirsiniz. Webhook ya da yoğun kullanım için bizimle iletişime geçin. Adreslerin başına <strong>{API_URL}</strong> ekleyin.
                     </p>
 
                     <div className="space-y-4">
@@ -92,13 +92,28 @@ export default function Developers() {
                         </h3>
                         <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300 ml-6">
                           <li className="list-disc">
-                            <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">GET /api/earthquakes</code> - Deprem listesi
+                            <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">GET /api/earthquakes?limit=100</code> - Son depremler (en çok 100)
                           </li>
                           <li className="list-disc">
-                            <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">GET /api/earthquakes/scan</code> - Direkt API çağrısı
+                            <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">GET /api/earthquakes_list?page=1&amp;limit=50</code> - Sayfalı deprem listesi
                           </li>
                           <li className="list-disc">
-                            <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">GET /api/earthquakes/providers</code> - Provider listesi
+                            <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">GET /api/earthquakes/{'{eventId}'}</code> - Tek deprem
+                          </li>
+                          <li className="list-disc">
+                            <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">GET /api/provinces</code> - 81 il ve son 30 günün özeti
+                          </li>
+                          <li className="list-disc">
+                            <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">GET /api/provinces/{'{slug}'}/earthquakes</code> - İle göre depremler
+                          </li>
+                          <li className="list-disc">
+                            <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">GET /api/reports/daily/{'{YYYY-AA-GG}'}</code> - Günlük özet
+                          </li>
+                          <li className="list-disc">
+                            <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">GET /api/search?q=van</code> - Yer adına göre arama
+                          </li>
+                          <li className="list-disc">
+                            <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">GET /api/news</code> - Deprem haberleri
                           </li>
                         </ul>
                       </div>
@@ -108,11 +123,27 @@ export default function Developers() {
                           Özellikler
                         </h3>
                         <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300 ml-6">
-                          <li className="list-disc">Pagination desteği</li>
-                          <li className="list-disc">Filtreleme (provider, büyüklük, tarih)</li>
-                          <li className="list-disc">Sıralama seçenekleri</li>
-                          <li className="list-disc">JSON formatında yanıt</li>
+                          <li className="list-disc">JSON yanıt, anahtar gerekmez</li>
+                          <li className="list-disc">Sayfalama ve il bazında listeleme</li>
+                          <li className="list-disc">
+                            <strong>eventDate</strong> Türkiye saatidir (UTC+03:00) ve saat dilimi içermez
+                          </li>
+                          <li className="list-disc">Veri kaynağı: Kandilli Rasathanesi</li>
                         </ul>
+                        <div className="flex flex-wrap gap-4 mt-4 text-sm">
+                          <a href={`${API_URL}/api/swagger`} className="text-primary underline">API dokümantasyonu</a>
+                          <a href={`${API_URL}/docs`} className="text-primary underline">OpenAPI (JSON)</a>
+                        </div>
+                      </div>
+
+                      <div className="p-4 rounded-lg bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700">
+                        <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
+                          Yapay zekâ asistanları için MCP
+                        </h3>
+                        <p className="text-sm text-gray-700 dark:text-gray-300 mb-2">
+                          MCP destekleyen asistanlar son depremleri, il özetlerini ve deprem ayrıntılarını doğrudan sorgulayabilir. Sunucu salt okunurdur, anahtar gerekmez.
+                        </p>
+                        <code className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs">{`${SITE_URL}/mcp`}</code>
                       </div>
                     </div>
                   </div>
@@ -160,7 +191,7 @@ export default function Developers() {
                 </p>
                 <div className="flex flex-wrap items-center gap-4">
                   <Link
-                    href="https://github.com/depremwiki"
+                    href="https://github.com/AbdullahDalgic/deprem-extension"
                     target="_blank"
                     rel="noreferrer nofollow"
                     className="inline-flex items-center gap-3 px-6 py-3 bg-gray-900 dark:bg-gray-800 text-white rounded-lg font-medium hover:shadow-lg hover:scale-105 transition-all duration-200"

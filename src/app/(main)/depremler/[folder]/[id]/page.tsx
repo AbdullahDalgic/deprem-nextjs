@@ -4,6 +4,7 @@ import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import Link from "next/link";
 import { fetchDetail } from "@/utils/api/fetchDetail";
 import dayjs from "dayjs";
+import { isoTr } from "@/utils/helpers/date";
 import Zoom from "react-medium-image-zoom";
 import LastNewsRightBar from "@/components/elements/news/LastNewsRightBar";
 import EarthquakeDataTableMini from "@/components/elements/earthquake/EarthquakeDetailTableMini";
@@ -78,6 +79,7 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
 
   // Deprem için zengin sonuç tipi yok; sayfayı ve konumu doğru tanımlamak yeterli.
   // (Eski SpecialAnnouncement/Event şemaları yanlış tipti.)
+  // Büyüklük, derinlik ve oluş zamanı metinden çıkarılmak zorunda kalmasın diye konuma ayrı alan olarak eklenir.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -86,8 +88,9 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
     name: title,
     description: description,
     inLanguage: "tr-TR",
-    datePublished: data.created_at || data.eventDate || "",
+    datePublished: data.created_at || isoTr(data.eventDate),
     primaryImageOfPage: metaImage,
+    temporalCoverage: isoTr(data.eventDate),
     about: {
       "@type": "Place",
       name: data.location || "",
@@ -96,6 +99,18 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
         latitude: Number(data.lat) || 0,
         longitude: Number(data.lng) || 0,
       },
+      additionalProperty: [
+        { "@type": "PropertyValue", name: "Deprem büyüklüğü", value: Number(data.magnitude) },
+        {
+          "@type": "PropertyValue",
+          name: "Deprem derinliği",
+          value: Number(data.depth),
+          unitCode: "KMT",
+          unitText: "km",
+        },
+        { "@type": "PropertyValue", name: "Oluş zamanı", value: isoTr(data.eventDate) },
+        { "@type": "PropertyValue", name: "Veri kaynağı", value: data.provider || "Kandilli Rasathanesi" },
+      ],
     },
     isPartOf: {
       "@type": "WebSite",
@@ -153,11 +168,11 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
                       <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                         <i className="far fa-calendar-alt text-primary"></i>
-                        <time dateTime={data?.eventDate} className="font-medium">
+                        <time dateTime={isoTr(data?.eventDate)} className="font-medium">
                           {dayjs(data?.eventDate).format("DD MMMM YYYY")}
                         </time>
                         <span className="text-gray-400 dark:text-gray-600">•</span>
-                        <time dateTime={data?.eventDate} className="font-medium">
+                        <time dateTime={isoTr(data?.eventDate)} className="font-medium">
                           {dayjs(data?.eventDate).format("HH:mm")}
                         </time>
                       </div>

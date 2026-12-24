@@ -1,6 +1,7 @@
 import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isoTr } from "@/utils/helpers/date";
 import { fetchDetail } from "@/utils/api/fetchDetail";
 import SeoData from "@/utils/helpers/seo";
 import Breadcrumb from "@/components/theme/Breadcrumb";
@@ -61,7 +62,7 @@ export default async function DailyReportPage({ params }: IDailyPage) {
     name: title(r, isToday),
     description: `${dayText} tarihinde Türkiye ve çevresinde kaydedilen depremler.`,
     inLanguage: "tr-TR",
-    dateModified: r.earthquakes[0]?.eventDate || r.until,
+    dateModified: isoTr(r.earthquakes[0]?.eventDate) || r.until,
     temporalCoverage: `${r.from}/${r.until}`,
     isPartOf: { "@type": "WebSite", name: PUBLISHER, url: SITE_URL },
     publisher: { "@type": "Organization", name: PUBLISHER, url: SITE_URL, logo: { "@type": "ImageObject", url: LOGO_URL } },

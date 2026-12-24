@@ -1,0 +1,24 @@
+# Deprem Wiki
+
+> Türkiye ve çevresindeki depremleri Kandilli Rasathanesi verisiyle dakika dakika yayınlayan ücretsiz deprem bilgi servisi. Resmî bir kurum ya da erken uyarı sistemi değildir; hasar ve acil durum bilgisi için AFAD'ın açıklamaları esas alınmalıdır.
+
+- API'deki `eventDate` Türkiye saatidir (UTC+03:00) ve saat dilimi içermez. `created_at` ve `updated_at` UTC'dir.
+- Büyüklük, konum ve saat kaynak tarafından sonradan revize edilebilir.
+- Alıntılarken ilgili deprem ya da haber sayfasına bağlantı verin; veri kaynağı Kandilli Rasathanesi'dir.
+
+## Sayfalar
+
+- [Son depremler](https://deprem.wiki/depremler): En yeni kayıtlar
+- [Bugünkü depremler](https://deprem.wiki/depremler/bugun): Günün özeti ve en büyük depremler
+- [Haftalık özet](https://deprem.wiki/depremler/hafta): Hafta hafta deprem raporları
+- [İllere göre depremler](https://deprem.wiki/depremler/il): 81 il için son depremler ve sayılar
+- [Haberler](https://deprem.wiki/haberler): Veriden üretilen deprem haberleri
+- [Hakkımızda](https://deprem.wiki/hakkimizda): Servis ve veri kaynağı
+
+## Veri erişimi
+
+- [OpenAPI belgesi](https://api.deprem.wiki/docs): Herkese açık, salt okunur JSON API
+- [Geliştiriciler](https://deprem.wiki/gelistiriciler): API ve MCP hakkında bilgi
+- MCP sunucusu: `https://deprem.wiki/mcp` (Streamable HTTP, salt okunur, anahtar gerekmez)
+- [Haber akışı](https://api.deprem.wiki/feeds/news): Atom
+- [Deprem akışı](https://api.deprem.wiki/feeds/earthquakes): Atom

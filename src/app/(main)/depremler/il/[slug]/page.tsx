@@ -2,7 +2,7 @@ import AdSlot from "@/components/elements/ads/AdSlot";
 import { cache } from "react";
 import Link from "next/link";
 import dayjs from "dayjs";
-import { formatTr } from "@/utils/helpers/date";
+import { formatTr, isoTr } from "@/utils/helpers/date";
 import "dayjs/locale/tr";
 import { notFound } from "next/navigation";
 import API from "@/utils/api/apiConfig";
@@ -84,7 +84,7 @@ export default async function ProvinceHub({ params }: IProvincePage) {
     name: `${name} depremleri`,
     description: `${locative} olan son depremler ve bölge özeti.`,
     inLanguage: "tr-TR",
-    dateModified: data.latest?.eventDate || data.generated_at,
+    dateModified: isoTr(data.latest?.eventDate) || data.generated_at,
     about: {
       "@type": "AdministrativeArea",
       name,

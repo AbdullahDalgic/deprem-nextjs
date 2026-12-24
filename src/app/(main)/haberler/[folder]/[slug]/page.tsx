@@ -115,7 +115,7 @@ export default async function NewsDetail(props: INewsPage) {
         url: LOGO_URL,
       },
     },
-    articleBody: data?.content?.replace(/<[^>]*>/g, "") || "",
+    articleBody: data?.content?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "",
     articleSection: "Haberler",
     keywords: data?.meta_keywords || "",
     url: canonical,
