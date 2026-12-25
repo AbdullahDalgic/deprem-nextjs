@@ -1,6 +1,8 @@
 import Link from "next/link";
 import API from "@/utils/api/apiConfig";
 import EarthquakeTable from "@/components/elements/EarthquakeTable";
+import RegionPicker from "@/components/elements/province/RegionPicker";
+import { PROVINCE_OPTIONS } from "@/utils/data/turkeyProvinces";
 import SectionTitle from "@/components/elements/SectionTitle";
 import Breadcrumb from "@/components/theme/Breadcrumb";
 import { SITE_URL } from "@/utils/constants";
@@ -55,6 +57,10 @@ export default async function Earthquakes() {
             <Link href="/depremler/il" className="inline-flex items-center gap-2 text-primary hover:underline">
               İllere göre depremler <i className="fas fa-arrow-right" aria-hidden="true"></i>
             </Link>
+          </div>
+
+          <div className="mt-6">
+            <RegionPicker provinces={PROVINCE_OPTIONS} />
           </div>
 
           <div className="mt-6">

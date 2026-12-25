@@ -5,6 +5,8 @@ import useTheme from "@/utils/store";
 
 const Hydration = () => {
   React.useEffect(() => {
+    // Gömülü kutunun görünümünü ekleyen site seçer.
+    if (window.location.pathname.startsWith("/embed/")) return;
     useTheme.persist.rehydrate();
     
     // Store rehydrate edildikten sonra theme'i ayarla

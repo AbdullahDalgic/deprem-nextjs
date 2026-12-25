@@ -17,7 +17,7 @@ import {
   RiFlashlightLine,
   RiGiftLine,
 } from "react-icons/ri";
-import { FaInstagram, FaFacebook, FaTwitter } from "react-icons/fa";
+import { FaInstagram, FaFacebook, FaTwitter, FaYoutube } from "react-icons/fa";
 
 const DESCRIPTION =
   "Deprem Wiki, Türkiye ve çevresindeki depremleri Kandilli Rasathanesi verisiyle dakika dakika takip eden ücretsiz bir deprem bilgi servisidir. Web sitesi, mobil uygulama, tarayıcı eklentisi ve sosyal medya üzerinden yayın yapar.";
@@ -145,7 +145,9 @@ export default function About() {
                   <CustomLink title="Instagram" href={SOCIAL.instagram} target="_blank" className={a} />,{" "}
                   <CustomLink title="Facebook" href={SOCIAL.facebook} target="_blank" className={a} /> ve{" "}
                   <CustomLink title="X (Twitter)" href={SOCIAL.twitter} target="_blank" className={a} />{" "}
-                  hesaplarımızda paylaşılır.
+                  hesaplarımızda paylaşılır. Videolarımız{" "}
+                  <CustomLink title="YouTube" href={SOCIAL.youtube} target="_blank" className={a} />{" "}
+                  kanalımızda.
                 </p>
 
                 <h2 className={h2}>Nasıl başladı?</h2>
@@ -255,6 +257,15 @@ export default function About() {
                     >
                       <FaTwitter className="text-xl" />
                       <span>X (Twitter)</span>
+                    </a>
+                    <a
+                      href={SOCIAL.youtube}
+                      target="_blank"
+                      rel="noreferrer nofollow"
+                      className="flex items-center gap-3 px-5 py-3 bg-red-600 text-white rounded-lg font-medium hover:shadow-lg hover:scale-105 transition-all duration-200"
+                    >
+                      <FaYoutube className="text-xl" />
+                      <span>YouTube</span>
                     </a>
                   </div>
                 </div>

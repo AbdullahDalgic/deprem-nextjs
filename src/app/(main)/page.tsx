@@ -10,10 +10,12 @@ import { IEarthquake } from "@/utils/interfaces/earthquakes";
 import { INews } from "@/utils/interfaces/news";
 import { unstable_noStore as noStore } from "next/cache";
 import { generateProvinceLink } from "@/utils/helpers/urls";
+import { fetchMapQuakes } from "@/utils/api/fetchMapQuakes";
+import QuakeMap from "@/components/elements/map/QuakeMap";
 
 export function generateMetadata() {
   return SeoData({
-    title: "Son Depremler: Türkiye Canlı Deprem Listesi",
+    title: "Son Depremler: Türkiye Deprem Listesi ve Haritası",
     description:
       "Az önce deprem mi oldu? Türkiye ve çevresindeki son depremlerin yeri, büyüklüğü, derinliği ve saati. Kandilli Rasathanesi verisiyle dakika dakika güncellenir.",
   });
@@ -31,7 +33,7 @@ const PROVINCE_LINKS = [
 
 export default async function Home() {
   noStore();
-  const { data } = await API.get("/news_home");
+  const [{ data }, mapQuakes] = await Promise.all([API.get("/news_home"), fetchMapQuakes()]);
   const last_earthquakes: IEarthquake[] = data?.last_earthquakes || [];
   const news: INews[] = data?.news || [];
 
@@ -60,7 +62,16 @@ export default async function Home() {
             <Link href="/depremler" className="text-primary hover:underline">Tüm deprem listesi</Link>
             <Link href="/depremler/bugun" className="text-primary hover:underline">Bugün deprem oldu mu?</Link>
             <Link href="/depremler/hafta" className="text-primary hover:underline">Haftalık özet</Link>
+            <Link href="/depremler/ay" prefetch={false} className="text-primary hover:underline">Aylık rapor</Link>
           </div>
+        </div>
+      </section>
+
+      {/* Harita */}
+      <section className="pb-10 md:pb-12 bg-white dark:bg-gray-950">
+        <div className="container mx-auto max-w-6xl px-4">
+          <SectionTitle title="Deprem haritası" link="/fay-hatti-haritasi" linkText="Fay hattı haritası" />
+          <QuakeMap earthquakes={mapQuakes} caption={`Son ${mapQuakes.length} depremin merkez üssü.`} />
         </div>
       </section>
 

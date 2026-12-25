@@ -20,14 +20,15 @@ interface IReportCommon {
   total: number;
   felt: number;
   strong: number;
-  baseline: number;
+  /** Karşılaştırma ortalaması; aylık ve yıllık raporda yok. */
+  baseline?: number;
   magnitudes: { label: string; count: number }[];
   max: IReportQuake | null;
   largest: IReportQuake[];
   provinces: { slug: string; name: string; count: number; max: number }[];
   province_count: number;
   outside_provinces: number;
-  swarms: {
+  swarms?: {
     region_slug: string;
     name: string;
     type: "swarm" | "aftershock";
@@ -38,6 +39,16 @@ interface IReportCommon {
   earthquakes: IReportQuake[];
   prev: string | null;
   next: string | null;
+}
+
+/** /api/reports/monthly/{YYYY-AA} ve /api/reports/yearly/{YYYY}; earthquakes yalnızca 4 ve üzeri. */
+export interface IPeriodReport extends IReportCommon {
+  type: "monthly" | "yearly";
+  period: string;
+  /** Kayıtlar dönemin içinde başlıyorsa ilk gün. */
+  data_since: string | null;
+  /** Aylıkta günler, yıllıkta aylar. */
+  series: { key: string; count: number; max: number | null }[];
 }
 
 /** /api/reports/daily/{tarih|bugun} */

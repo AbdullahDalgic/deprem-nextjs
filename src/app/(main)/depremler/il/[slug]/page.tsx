@@ -14,6 +14,11 @@ import SwarmBanner from "@/components/elements/province/SwarmBanner";
 import DailyBars from "@/components/elements/province/DailyBars";
 import StickyAside from "@/components/elements/province/StickyAside";
 import ProvinceMiniMap from "@/components/elements/province/ProvinceMiniMap";
+import ProvinceFaults from "@/components/elements/province/ProvinceFaults";
+import RegionPicker from "@/components/elements/province/RegionPicker";
+import { PROVINCE_OPTIONS } from "@/utils/data/turkeyProvinces";
+import DistrictLinks from "@/components/elements/province/DistrictLinks";
+import { fetchDistricts } from "@/utils/api/fetchDistricts";
 import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import {
   absoluteUrl,
@@ -65,9 +70,10 @@ export async function generateMetadata({ params }: IProvincePage) {
 
 export default async function ProvinceHub({ params }: IProvincePage) {
   const { slug } = await params;
-  const [data, earthquakes] = await Promise.all([
+  const [data, earthquakes, districts] = await Promise.all([
     getSummary(slug),
     getEarthquakes(slug),
+    fetchDistricts(slug),
   ]);
   if (!data) return notFound();
 
@@ -127,6 +133,10 @@ export default async function ProvinceHub({ params }: IProvincePage) {
           {data.active_swarm && (
             <SwarmBanner swarm={data.active_swarm} locative={locative} />
           )}
+
+          <div className="mb-6">
+            <RegionPicker key={slug} provinces={PROVINCE_OPTIONS} province={slug} districts={districts} />
+          </div>
 
           {/* Üst kısım: masaüstünde solda başlık, son deprem ve sayılar, sağda il haritası;
               mobilde harita son deprem kutusu ile sayılar arasında. */}
@@ -202,7 +212,9 @@ export default async function ProvinceHub({ params }: IProvincePage) {
                   {locative} kayıtlı deprem yok.
                 </p>
               )}
+              <DistrictLinks province={slug} title={`${name} ilçelerinde depremler`} districts={districts} />
               <AdSlot placement="list" className="mt-6" />
+              <ProvinceFaults slug={slug} name={name} />
             </main>
 
             <StickyAside className="col-span-12 lg:col-span-4 space-y-6">

@@ -61,6 +61,14 @@ export const generateWeeklyReportLink = (monday: string) => `/depremler/hafta/${
 /** İl sayfası: /depremler/il/van. */
 export const generateProvinceLink = (slug: string) => `/depremler/il/${slug}`;
 
+/** İlçe sayfası: /depremler/il/van/muradiye. */
+export const generateDistrictLink = (province: string, district: string) =>
+  `/depremler/il/${province}/${district}`;
+
+/** Aylık rapor: /depremler/ay/2026-12; yıllık rapor: /depremler/yil/2026. */
+export const generateMonthlyReportLink = (month: string) => `/depremler/ay/${month}`;
+export const generateYearlyReportLink = (year: string) => `/depremler/yil/${year}`;
+
 export const generateNewsLink = (news: INews) => {
   const folder = formatTr(news?.created_at, "YYYY-MM-DD");
   return `/haberler/${folder}/${news?.slug}`;

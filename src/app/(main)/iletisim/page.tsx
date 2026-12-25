@@ -11,7 +11,7 @@ import {
   RiTwitterFill,
   RiInstagramFill
 } from "react-icons/ri";
-import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
+import { FaFacebook, FaTwitter, FaInstagram, FaYoutube } from "react-icons/fa";
 
 export const generateMetadata = async () => {
   return SeoData({
@@ -134,6 +134,15 @@ export default function Contact() {
                   >
                     <FaTwitter className="text-xl" />
                     <span>Twitter</span>
+                  </a>
+                  <a
+                    href={SOCIAL.youtube}
+                    target="_blank"
+                    rel="noreferrer nofollow"
+                    className="flex items-center gap-3 px-6 py-3 bg-red-600 text-white rounded-lg font-medium hover:shadow-lg hover:scale-105 transition-all duration-200"
+                  >
+                    <FaYoutube className="text-xl" />
+                    <span>YouTube</span>
                   </a>
                 </div>
               </div>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { EMAIL, SOCIAL } from "@/utils/constants";
-import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
+import { FaFacebook, FaTwitter, FaInstagram, FaYoutube } from "react-icons/fa";
 import { RiGlobalLine, RiShieldCheckLine, RiFileTextLine, RiContactsLine, RiCodeSSlashLine } from "react-icons/ri";
 
 export interface IFooterProvince {
@@ -21,6 +21,7 @@ const getSocialIcon = (key: string) => {
   if (lowerKey.includes("facebook")) return FaFacebook;
   if (lowerKey.includes("twitter") || lowerKey.includes("x")) return FaTwitter;
   if (lowerKey.includes("instagram")) return FaInstagram;
+  if (lowerKey.includes("youtube")) return FaYoutube;
   return RiGlobalLine;
 };
 
@@ -34,7 +35,10 @@ const FOOTER_LINKS: { title: string; links: { href: string; label: string }[] }[
       { href: "/depremler", label: "Son depremler" },
       { href: "/depremler/bugun", label: "Bugünkü depremler" },
       { href: "/depremler/hafta", label: "Haftalık özet" },
+      { href: "/depremler/ay", label: "Aylık rapor" },
+      { href: "/depremler/yil", label: "Yıllık rapor" },
       { href: "/depremler/il", label: "İllere göre depremler" },
+      { href: "/fay-hatti-haritasi", label: "Fay hattı haritası" },
       { href: "/haberler", label: "Deprem haberleri" },
     ],
   },
@@ -44,6 +48,10 @@ const FOOTER_LINKS: { title: string; links: { href: string; label: string }[] }[
       { href: "/hakkimizda", label: "Hakkımızda" },
       { href: "/apps", label: "Uygulamalar" },
       { href: "/ara", label: "Deprem ara" },
+      { href: "/rehber", label: "Deprem rehberi" },
+      { href: "/rehber/deprem-aninda-ne-yapilmali", label: "Deprem anında ne yapılmalı?" },
+      { href: "/rehber/deprem-cantasi", label: "Deprem çantası" },
+      { href: "/sitene-ekle", label: "Sitene ekle" },
     ],
   },
 ];

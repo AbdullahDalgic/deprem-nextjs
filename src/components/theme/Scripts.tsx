@@ -3,16 +3,29 @@ import React from "react";
 import Script from "next/script";
 import { ADSENSE } from "@/utils/constants";
 
+/** Ziyaretçi sayfaya dokunmasa da reklam betikleri en geç bu sürede yüklenir. */
+const FALLBACK_MS = 6000;
+const EVENTS = ["scroll", "pointerdown", "touchstart", "keydown", "mousemove"] as const;
+
+/**
+ * Reklam ve Facebook betikleri ilk etkileşimde ya da en geç 6 saniyede yüklenir; ilk açılışla yarışmazlar.
+ * Analytics eskisi gibi 2. saniyede başlar, ziyaret sayıları etkilenmez.
+ */
 const Scripts = () => {
-  const [loading, setLoading] = React.useState(true);
+  const [analytics, setAnalytics] = React.useState(false);
+  const [ready, setReady] = React.useState(false);
 
   React.useEffect(() => {
-    setTimeout(() => {
-      setLoading(false);
-    }, 2000);
+    const start = () => setReady(true);
+    const timer = setTimeout(start, FALLBACK_MS);
+    const analyticsTimer = setTimeout(() => setAnalytics(true), 2000);
+    EVENTS.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(analyticsTimer);
+      EVENTS.forEach((e) => window.removeEventListener(e, start));
+    };
   }, []);
-
-  if (loading) return null;
 
   return (
     <>
@@ -34,11 +47,12 @@ const Scripts = () => {
         `}
       </Script> */}
 
-      <Script
+      {ready && <Script
         async
         src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`}
         crossOrigin="anonymous"
-      />
+      />}
+      {analytics && <>
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-NX6P3CKR55"
         strategy="lazyOnload"
@@ -53,7 +67,9 @@ const Scripts = () => {
           console.log('loaded google analytics');
         `}
       </Script>
+      </>}
 
+      {ready && <>
       <Script strategy="lazyOnload" id="pixel">
         {`
         !function(f,b,e,v,n,t,s)
@@ -76,6 +92,7 @@ const Scripts = () => {
           src="https://www.facebook.com/tr?id=526062079923527&ev=PageView&noscript=1"
         />
       </noscript>
+      </>}
     </>
   );
 };

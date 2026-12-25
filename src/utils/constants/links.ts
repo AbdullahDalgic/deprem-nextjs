@@ -40,8 +40,8 @@ export const APP_SOCIALS = [
     image: "/assets/img/social/instagram-96.webp",
   },
   {
-    title: "Teknofest Sosyal",
-    link: "https://sosyal.teknofest.app/@depremwiki",
-    image: "/assets/img/social/teknofest-96.webp",
+    title: "YouTube",
+    link: SOCIAL.youtube,
+    image: "/assets/img/social/youtube-96.webp",
   },
 ];

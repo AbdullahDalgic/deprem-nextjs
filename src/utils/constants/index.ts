@@ -14,6 +14,7 @@ export const SOCIAL = {
   facebook: "https://facebook.com/depremwiki",
   twitter: "https://twitter.com/depremwiki",
   instagram: "https://instagram.com/depremwiki",
+  youtube: "https://www.youtube.com/@depremwiki",
 };
 
 export const APPS = {

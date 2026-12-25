@@ -6,7 +6,7 @@ import { useState } from "react";
 import { generateAssetsUrl, generateSearchLink } from "@/utils/helpers/urls";
 import { APP_LINKS, APP_SOCIALS } from "@/utils/constants/links";
 import { RiHomeLine, RiNewspaperLine, RiEarthquakeLine, RiAppsLine, RiCloseLine, RiSearchLine, RiInformationLine, RiMailLine } from "react-icons/ri";
-import { FaChrome, FaGooglePlay, FaAppStore, FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
+import { FaChrome, FaGooglePlay, FaAppStore, FaFacebook, FaTwitter, FaInstagram, FaYoutube } from "react-icons/fa";
 import { SiMicrosoftedge } from "react-icons/si";
 
 interface IMobileMenu {
@@ -49,6 +49,7 @@ const MobileMenu = ({ handleMobileMenuClose }: IMobileMenu) => {
   const getSocialIcon = (title: string) => {
     if (title.includes("Facebook")) return FaFacebook;
     if (title.includes("Twitter") || title.includes("X")) return FaTwitter;
+    if (title.includes("YouTube")) return FaYoutube;
     if (title.includes("Instagram")) return FaInstagram;
     return null;
   };
@@ -228,6 +229,7 @@ const MobileMenu = ({ handleMobileMenuClose }: IMobileMenu) => {
                   if (title.includes("Facebook")) return "hover:bg-blue-500 hover:border-blue-500";
                   if (title.includes("Twitter") || title.includes("X")) return "hover:bg-black dark:hover:bg-white hover:border-black dark:hover:border-white";
                   if (title.includes("Instagram")) return "hover:bg-gradient-to-r hover:from-purple-500 hover:via-pink-500 hover:to-orange-500 hover:border-transparent";
+                  if (title.includes("YouTube")) return "hover:bg-red-600 hover:border-red-600";
                   return "";
                 };
                 return (

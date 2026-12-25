@@ -46,7 +46,7 @@ export const DISTRICTS = (
   "Odunpazarı,Of,Oltu,Olur,Ondokuzmayıs,Orhaneli,Orhangazi,Orta,Ortaca,Ortaköy,Osmancık,Osmaneli,Osmangazi," +
   "Otlukbeli,Ovacık,Oğuzeli,Oğuzlar,Palandöken,Palu,Pamukkale,Pamukova,Pasinler,Patnos,Payas,Pazar,Pazarcık," +
   "Pazarlar,Pazaryeri,Pazaryolu,Pehlivanköy,Pendik,Pertek,Pervari,Perşembe,Piraziz,Polateli,Polatlı,Posof," +
-  "Pozantı,Pulumer,Pursaklar,Pülümür,Pütürge,Pınarbaşı,Pınarhisar,Refahiye,Reyhanlı,Reşadiye,Safranbolu," +
+  "Pozantı,Pülümür,Pursaklar,Pülümür,Pütürge,Pınarbaşı,Pınarhisar,Refahiye,Reyhanlı,Reşadiye,Safranbolu," +
   "Saimbeyli,Salihli,Salıpazarı,Samandağ,Samsat,Sancaktepe,Sandıklı,Sapanca,Saray,Saraydüzü,Saraykent,Sarayköy," +
   "Sarayönü,Saruhanlı,Sarıcakaya,Sarıgöl,Sarıkamış,Sarıkaya,Sarıoğlan,Sarıveliler,Sarıyahşi,Sarız,Sarıçam,Sason," +
   "Savaştepe,Savur,Seben,Seferihisar,Selendi,Selim,Selçuk,Selçuklu,Senirkent,Serdivan,Serik,Serinhisar,Seydiler," +
@@ -56,7 +56,7 @@ export const DISTRICTS = (
   "Sındırgı,Talas,Taraklı,Tarsus,Tatvan,Tavas,Tavşanlı,Taşkent,Taşköprü,Taşlıçay,Taşova,Tefenni,Tekkeköy,Tekman," +
   "Tepebaşı,Tercan,Termal,Terme,Tillo,Tire,Tirebolu,Tomarza,Tonya,Toprakkale,Torbalı,Tortum,Torul,Tosya," +
   "Tufanbeyli,Turgutlu,Turhal,Tut,Tutak,Tuzluca,Tuzlukçu,Türkeli,Türkoğlu,Ula,Ulaş,Ulubey,Uluborlu,Uludere," +
-  "Ulukışla,Ulus,Urla,Uzumlu,Uzundere,Uzunköprü,Uğurludağ,Vakfıkebir,Varto,Vezirköprü,Viranşehir,Vize,Yahyalı," +
+  "Ulukışla,Ulus,Urla,Üzümlü,Uzundere,Uzunköprü,Uğurludağ,Vakfıkebir,Varto,Vezirköprü,Viranşehir,Vize,Yahyalı," +
   "Yahşihan,Yakakent,Yakutiye,Yalvaç,Yalıhüyük,Yapraklı,Yatağan,Yavuzeli,Yayladağı,Yayladere,Yazıhan,Yağlıdere," +
   "Yedisu,Yenice,Yenifakılı,Yenipazar,Yeniçağa,Yenişarbademli,Yenişehir,Yerköy,Yeşilhisar,Yeşilli,Yeşilova," +
   "Yeşilyurt,Yomra,Yumurtalık,Yunak,Yusufeli,Yüksekova,Yüreğir,Yıldırım,Yıldızeli,Yığılca,Zara,Zeytinburnu,Zile," +
@@ -68,5 +68,7 @@ export const DISTRICTS = (
   "İbradı,İdil,İhsangazi,İhsaniye,İkizce,İkizdere,İliç,İlkadım,İmamoğlu,İmranlı,İncesu,İncirliova,İnebolu," +
   "İnegol,İnhisar,İnönü,İpsala,İscehisar,İskenderun,İskilip,İslahiye,İspir,İvrindi,İyidere,İznik,Şabanözü," +
   "Şahinbey,Şalpazarı,Şaphane,Şarkîkaraağaç,Şarköy,Şarkışla,Şavşat,Şebin Karahisar,Şefaatlı,Şehitkamil,Şemdinli," +
-  "Şenkaya,Şenpazar,Şereflikoçhisar,Şile,Şiran,Şirvan,Şişli,Şuhut"
+  "Şenkaya,Şenpazar,Şereflikoçhisar,Şile,Şiran,Şirvan,Şişli,Şuhut," +
+  "Avcılar,Bakırköy,Bayrampaşa,Beşiktaş,Beyoğlu,Gaziosmanpaşa,Güngören,Kadıköy,Kartal,Sarıyer,Tuzla,Altındağ," +
+  "Keçiören,Sincan,Yenimahalle,Balçova,Güzelbahçe,Narlıdere,Başiskele,Dilovası,İzmit,Adapazarı,Atakum,Canik,Akdeniz,Toroslar,Çukurova,Ergene,Seydikemer"
 ).split(",");

@@ -10,7 +10,7 @@ import {
 } from "@/utils/helpers/urls";
 import { IEarthquake } from "@/utils/interfaces/earthquakes";
 import { INews } from "@/utils/interfaces/news";
-import { IDailyReport, IWeeklyReport } from "@/utils/interfaces/reports";
+import { IDailyReport, IPeriodReport, IWeeklyReport } from "@/utils/interfaces/reports";
 
 export const mag = (value?: number | string | null) =>
   Number(value ?? 0).toFixed(1).replace(".", ",");
@@ -21,7 +21,7 @@ export const num = (n: number) => n.toLocaleString("tr-TR");
 const box = "rounded-lg border border-gray-200 dark:border-gray-700 p-4 md:p-5";
 
 interface IReportBody {
-  report: IDailyReport | IWeeklyReport;
+  report: IDailyReport | IWeeklyReport | IPeriodReport;
   /** Grafik kutusu (saatlik ya da günlük çubuklar). */
   chartTitle: string;
   chart: React.ReactNode;
@@ -29,7 +29,7 @@ interface IReportBody {
   emptyText: string;
 }
 
-/** Günlük ve haftalık özetin ortak gövdesi: sayılar, liste ve yan sütun. */
+/** Günlük, haftalık, aylık ve yıllık özetin ortak gövdesi: sayılar, liste ve yan sütun. */
 export default function ReportBody({ report, chartTitle, chart, listTitle, emptyText }: IReportBody) {
   const baselineLabel =
     report.type === "weekly"
@@ -42,7 +42,9 @@ export default function ReportBody({ report, chartTitle, chart, listTitle, empty
     { label: "Toplam deprem", value: num(report.total) },
     { label: "3 ve üzeri", value: num(report.felt) },
     { label: "4 ve üzeri", value: num(report.strong) },
-    { label: baselineLabel, value: num(Math.round(report.baseline)) },
+    report.baseline === undefined
+      ? { label: "5 ve üzeri", value: num(report.magnitudes[4]?.count ?? 0) }
+      : { label: baselineLabel, value: num(Math.round(report.baseline)) },
   ];
 
   return (
@@ -74,7 +76,7 @@ export default function ReportBody({ report, chartTitle, chart, listTitle, empty
         </Link>
       )}
 
-      {report.swarms.length > 0 && (
+      {!!report.swarms?.length && (
         <div className="mb-6 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-4">
           <p className="text-sm font-semibold text-red-800 dark:text-red-300 mb-2">Bu dönemde takip edilen deprem hareketliliği</p>
           <ul className="space-y-1">

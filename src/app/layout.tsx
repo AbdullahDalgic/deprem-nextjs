@@ -7,7 +7,7 @@ import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 
 import "./globals.css";
-import "../../public/assets/css/fontawesome-all.min.css";
+import "../../public/assets/css/fontawesome-subset.css";
 import "../../public/assets/css/main.css";
 import "react-medium-image-zoom/dist/styles.css";
 import "dayjs/locale/tr";

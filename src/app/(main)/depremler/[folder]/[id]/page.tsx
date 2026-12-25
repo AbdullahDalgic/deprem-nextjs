@@ -17,6 +17,7 @@ import {
   absoluteUrl,
   generateEarthquakeLink,
   generateNewsLink,
+  generateDistrictLink,
   generateProvinceLink,
   generateDailyReportLink,
   generateSearchLink,
@@ -29,6 +30,7 @@ import {
   earthquakeMetaImage,
   earthquakeTitle,
 } from "@/utils/helpers/earthquakeHelper";
+import { districtPageOf } from "@/utils/helpers/place";
 import { IEarthquake } from "@/utils/interfaces/earthquakes";
 import Image from "next/image";
 import { PiEyesFill } from "react-icons/pi";
@@ -76,6 +78,10 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
   const metaImage = earthquakeMetaImage(data);
   const title = earthquakeTitle(data);
   const description = earthquakeDescription(data);
+  const district =
+    data.province && data.region_slug
+      ? districtPageOf(data.location, { slug: data.region_slug, name: data.province })
+      : null;
 
   // Deprem için zengin sonuç tipi yok; sayfayı ve konumu doğru tanımlamak yeterli.
   // (Eski SpecialAnnouncement/Event şemaları yanlış tipti.)
@@ -234,6 +240,17 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
                             {data.news?.title}
                           </span>
                         </span>
+                        <i className="fas fa-arrow-right text-primary" aria-hidden="true"></i>
+                      </Link>
+                    )}
+
+                    {district && data.region_slug && (
+                      <Link
+                        href={generateDistrictLink(data.region_slug, district.slug)}
+                        prefetch={false}
+                        className="flex items-center justify-between gap-4 p-4 mb-6 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary transition-colors"
+                      >
+                        <span className="font-semibold text-gray-900 dark:text-white">{district.name} son depremler</span>
                         <i className="fas fa-arrow-right text-primary" aria-hidden="true"></i>
                       </Link>
                     )}

@@ -12,6 +12,11 @@
 - [Bugünkü depremler](https://deprem.wiki/depremler/bugun): Günün özeti ve en büyük depremler
 - [Haftalık özet](https://deprem.wiki/depremler/hafta): Hafta hafta deprem raporları
 - [İllere göre depremler](https://deprem.wiki/depremler/il): 81 il için son depremler ve sayılar
+- İlçe sayfaları: `https://deprem.wiki/depremler/il/{il}/{ilce}`, örneğin [Van Muradiye](https://deprem.wiki/depremler/il/van/muradiye)
+- Aylık ve yıllık raporlar: `https://deprem.wiki/depremler/ay/2026-12`, `https://deprem.wiki/depremler/yil/2026`
+- [Fay hattı haritası](https://deprem.wiki/fay-hatti-haritasi): Başlıca fay zonları ve son depremler
+- [Deprem rehberi](https://deprem.wiki/rehber): Deprem anı, deprem çantası, büyüklük ve şiddet
+- [Sitene ekle](https://deprem.wiki/sitene-ekle): Son depremler kutusunun gömme kodu
 - [Haberler](https://deprem.wiki/haberler): Veriden üretilen deprem haberleri
 - [Hakkımızda](https://deprem.wiki/hakkimizda): Servis ve veri kaynağı
 

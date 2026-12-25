@@ -24,6 +24,32 @@ export const districtOf = (location?: string | null): { place: string; district:
   return { place: name, district: null };
 };
 
+/** İlçe adresi: "Sındırgı" → "sindirgi". Backend'deki DistrictHubService::slug ile aynı kural. */
+export const districtSlug = (name: string) =>
+  kandilliKey(name).replace(/[ÂâÎî]/g, (c) => ("Ââ".includes(c) ? "A" : "I")).toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** İl merkezinin ilçe sayfası: Kandilli merkez köylerinde ilçe yazmaz ("ODABASI-(HATAY)"). */
+export const CENTER_SLUG = "merkez";
+
+/** İlçe seçim ve bağlantılarında görünen ad: "Antakya ve Defne (merkez)", "Bolu Merkez", "Samandağ". */
+export const districtLabel = ({ slug, name }: { slug: string; name: string }) =>
+  slug === CENTER_SLUG && !name.endsWith("Merkez") ? `${name} (merkez)` : name;
+
+/** Konumun ilçe sayfası. Backend'deki DistrictHubService::slugOf ile aynı kural; yalnızca il kayıtlarında çağrılır. */
+export const districtPageOf = (location: string | null | undefined, province: { slug: string; name: string }) => {
+  const body = location?.match(/^([^()]+)\(/)?.[1].trim();
+  if (!body) return null;
+  const parts = body.split("-");
+  const last = parts[parts.length - 1];
+  const slug = districtSlug(last);
+  const center = { slug: CENTER_SLUG, name: `${province.name} merkez` };
+  if (!slug || slug === province.slug) return center;
+  const name = DISTRICT_BY_KEY.get(kandilliKey(last));
+  if (name) return { slug, name };
+  return parts.length === 1 ? center : null;
+};
+
 /** Tamlama olan adlar: "Kuşadası'nda", "Nurdağı'nda"; "Develi'de", "Dereli'de" ve "İnönü'de" tamlama değildir. */
 const COMPOUND = /(pazarı|özü|düzü|dağı|adası|başı|hanı|altı|önü|burnu|madeni|yeri|yolu|şehri|içi|yüzü|ereğlisi|eli)$/;
 const NOT_COMPOUND = new Set(["Develi", "Dereli", "İnönü", "Tunceli", "Kocaeli"]);
