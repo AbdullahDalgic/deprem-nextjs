@@ -41,7 +41,7 @@ export default function PrivacyPolicy() {
             </h1>
             <div className="flex items-center justify-center gap-2 text-gray-600 dark:text-gray-400">
               <RiCalendarLine className="text-lg" />
-              <span className="font-medium">Son güncelleme: 24 Aralık 2026</span>
+              <span className="font-medium">Son güncelleme: 25 Aralık 2026</span>
             </div>
           </div>
 
@@ -64,6 +64,9 @@ export default function PrivacyPolicy() {
                     <ul className="space-y-3 text-base text-gray-700 dark:text-gray-300 ml-6 mb-4">
                       <li className="list-disc">
                         <strong className="text-gray-900 dark:text-white">Bildirim kimliği:</strong> Cihazınıza bildirim göndermeye yarayan, Google Firebase tarafından üretilen anahtar.
+                      </li>
+                      <li className="list-disc">
+                        <strong className="text-gray-900 dark:text-white">Bildirim tercihiniz:</strong> Mobil uygulamada seçtiğiniz iller ve büyüklük. Seçim yapmazsanız kaydedilmez.
                       </li>
                       <li className="list-disc">
                         <strong className="text-gray-900 dark:text-white">Cihaz bilgileri:</strong> Marka, model, işletim sistemi ve sürümü, uygulama sürümü, dil ve saat dilimi. Eklentide tarayıcı bilgisi.
