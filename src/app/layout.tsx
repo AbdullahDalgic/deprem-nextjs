@@ -20,9 +20,10 @@ export const metadata: Metadata = {
 };
 
 const roboto = Roboto({
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  // latin-ext: ğ, ş, ı, İ
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-roboto",
   display: "swap",
 });
 
@@ -38,7 +39,7 @@ export default function RootLayout({
   process.env.TZ = "Europe/Istanbul";
 
   return (
-    <html lang="tr" suppressHydrationWarning>
+    <html lang="tr" className={roboto.variable} suppressHydrationWarning>
       <body className={roboto.className}>
         <link
           rel="search"

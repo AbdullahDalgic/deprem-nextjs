@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
+  // Başlık, açıklama, canonical ve robots her zaman <head> içinde gelsin. Varsayılanda (akışlı metadata) gövdeye
+  // yazılıyordu; Lighthouse açıklamayı bulamıyor, Google da gövdedeki canonical ve robots etiketini saymıyor.
+  htmlLimitedBots: /.*/,
   images: {
     remotePatterns: [
       {

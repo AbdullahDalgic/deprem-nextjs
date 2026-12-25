@@ -1,6 +1,7 @@
 import dayjs from "dayjs";
 import "dayjs/locale/tr";
 import { IEarthquake } from "../interfaces/earthquakes";
+import { districtOf, locative } from "./place";
 import { generateAssetsUrl, generateImageUrl, generateNewsLink } from "./urls";
 
 const magnitudeText = (earthquake: IEarthquake) =>
@@ -11,11 +12,20 @@ const depthText = (earthquake: IEarthquake) =>
 
 /**
  * Tarih ve saat başlığı benzersiz yapar: aynı yerde aynı büyüklükte yüzlerce deprem olabiliyor.
- * Konum Kandilli yazımıyla kalır; aramalar "köy/ilçe + deprem" kalıbında geliyor.
+ * Aramalar "ilçe/köy + deprem" kalıbında geldiği için il ve ilçe başta, Türkçe yazımıyla durur:
+ * "Van Muradiye'de deprem: 2.3, YALINDUZ (24 Aralık 2026 13:09)". Köy adı Kandilli yazımıyla kalır.
+ * İli olmayan (deniz, yurt dışı) kayıtlarda konum olduğu gibi yazılır.
  */
 export const earthquakeTitle = (earthquake: IEarthquake) => {
   const date = dayjs(earthquake?.eventDate).locale("tr").format("D MMMM YYYY HH:mm");
-  return `${earthquake?.location} ${magnitudeText(earthquake)} büyüklüğünde deprem (${date})`;
+  const province = earthquake?.province;
+  if (!province) {
+    return `${earthquake?.location} ${magnitudeText(earthquake)} büyüklüğünde deprem (${date})`;
+  }
+
+  const { place, district } = districtOf(earthquake.location);
+  const where = district ? `${province} ${locative(district)}` : locative(province);
+  return `${where} deprem: ${magnitudeText(earthquake)}${place ? `, ${place}` : ""} (${date})`;
 };
 
 /** Yalnızca veriden çıkan bilgi. */

@@ -78,7 +78,7 @@ export default async function SeoData(data: ISeo) {
     },
     robots: robots
       ? "index, follow, max-image-preview:large"
-      : "noindex, nofollow",
+      : "noindex, follow",
     openGraph: {
       title: title,
       description: description,

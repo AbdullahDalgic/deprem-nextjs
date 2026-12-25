@@ -203,6 +203,7 @@ const MobileMenu = ({ handleMobileMenuClose }: IMobileMenu) => {
                         alt={app.title}
                         width={24}
                         height={24}
+                        loading="lazy"
                         className="w-6 h-6 object-contain"
                       />
                     )}
@@ -253,6 +254,7 @@ const MobileMenu = ({ handleMobileMenuClose }: IMobileMenu) => {
                         alt={social.title}
                         width={24}
                         height={24}
+                        loading="lazy"
                         className="w-6 h-6 object-contain group-hover:brightness-0 group-hover:invert transition-all"
                       />
                     )}

@@ -10,7 +10,7 @@ import { unstable_noStore as noStore } from "next/cache";
 
 export async function generateMetadata() {
   return SeoData({
-    title: "Depremler - Deprem Wiki",
+    title: "Deprem Listesi: Türkiye'de Kaydedilen Son 100 Deprem",
     description: "Türkiye'deki son depremler, deprem listesi ve detaylı deprem bilgileri. Güncel deprem verilerine buradan ulaşabilirsiniz.",
     url: `${SITE_URL}/depremler`,
   });
@@ -44,7 +44,7 @@ export default async function Earthquakes() {
 
       <section className="py-6 md:py-8 bg-white dark:bg-gray-950">
         <div className="container mx-auto max-w-6xl px-4">
-          <SectionTitle title="Son Depremler" />
+          <SectionTitle as="h1" title="Deprem Listesi" />
           <div className="flex flex-wrap gap-x-6 gap-y-1 mt-2 text-sm font-semibold">
             <Link href="/depremler/bugun" className="inline-flex items-center gap-2 text-primary hover:underline">
               Bugünkü depremler <i className="fas fa-arrow-right" aria-hidden="true"></i>

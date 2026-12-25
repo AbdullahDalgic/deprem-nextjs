@@ -10,6 +10,7 @@ import BackToTop from "@/components/elements/BackToTop";
 import NEXT_API from "@/utils/api/apiConfigNextjs";
 import "dayjs/locale/tr";
 import Scripts from "./Scripts";
+import NavProgress from "./NavProgress";
 import Script from "next/script";
 import {
   APP_NAME,
@@ -180,6 +181,7 @@ export default function Layout({
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <NavProgress />
       <Header3
         handleMobileMenuOpen={handleMobileMenuOpen}
         handleMobileMenuClose={handleMobileMenuClose}

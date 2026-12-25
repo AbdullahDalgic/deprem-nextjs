@@ -29,6 +29,8 @@ export async function generateMetadata({ searchParams }: SearchPageProps) {
       ? `Arama sonuçları: ${terms}. Deprem Wiki'de arama yapın.`
       : `Deprem Wiki'de arama yapın.`,
     url: generateSearchLink(terms),
+    // Sonsuz sayıda sorgu/sayfa birleşimi var: dizine girmesin, ama sonuçlardaki linkler izlensin.
+    robots: false,
   });
 }
 

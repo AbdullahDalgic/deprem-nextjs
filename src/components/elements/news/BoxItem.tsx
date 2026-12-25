@@ -12,9 +12,11 @@ import Image from "next/image";
 interface IBoxItem {
   news: INews;
   index?: number;
+  /** Kart ilk ekranın altındaysa görsel gerektiğinde yüklenir. */
+  lazy?: boolean;
 }
 
-const BoxItem = ({ news }: IBoxItem) => {
+const BoxItem = ({ news, lazy }: IBoxItem) => {
   const url = generateNewsLink(news);
 
   return (
@@ -34,6 +36,7 @@ const BoxItem = ({ news }: IBoxItem) => {
             alt={news?.title}
             width={700}
             height={400}
+            loading={lazy ? "lazy" : undefined}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
           />
         </Link>

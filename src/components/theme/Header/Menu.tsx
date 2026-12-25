@@ -79,12 +79,12 @@ export default function Menu({
                       className="h-8 w-auto hidden dark:block"
                     />
                   )}
-                  <h1
+                  <span
                     className={`text-base sm:text-lg font-bold ${white ? "text-white" : "text-black dark:text-white"
                       }`}
                   >
                     Deprem Wiki - Türkiye
-                  </h1>
+                  </span>
                 </div>
               </Link>
             </div>

@@ -66,7 +66,7 @@ const NewsSection = ({ data }: INewsSection) => {
   return (
     <section className="py-12 md:py-16 bg-white dark:bg-gray-950">
       <div className="container mx-auto max-w-6xl px-4">
-        <SectionTitle title="Son Deprem Haberleri" />
+        <SectionTitle as="h1" title="Son Deprem Haberleri" />
 
         {error && (
           <div className="mb-8 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
