@@ -46,6 +46,7 @@ export default function PeriodReport({ report: r }: { report: IPeriodReport }) {
     description: `${name}: ${summaryOf(r)}`,
     inLanguage: "tr-TR",
     isAccessibleForFree: true,
+    license: absoluteUrl("/sayfalar/kullanim-kosullari"),
     temporalCoverage: `${r.from}/${r.until}`,
     spatialCoverage: { "@type": "Place", name: "Türkiye" },
     creator: { "@type": "Organization", name: PUBLISHER, url: SITE_URL, logo: { "@type": "ImageObject", url: LOGO_URL } },
