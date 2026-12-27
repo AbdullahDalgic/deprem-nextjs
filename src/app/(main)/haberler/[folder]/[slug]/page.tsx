@@ -11,6 +11,7 @@ import ShareLeftSide from "@/components/elements/share/ShareLeftSide";
 import ShareBottomSide from "@/components/elements/share/ShareBottomSide";
 import LastNewsRightBar from "@/components/elements/news/LastNewsRightBar";
 import EarthquakeDataTableMini from "@/components/elements/earthquake/EarthquakeDetailTableMini";
+import LinkRows from "@/components/elements/nav/LinkRows";
 import Breadcrumb from "@/components/theme/Breadcrumb";
 import { INews } from "@/utils/interfaces/news";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -25,6 +26,7 @@ import {
 } from "@/utils/helpers/urls";
 import Image from "next/image";
 import { PiEyesFill } from "react-icons/pi";
+import { RiBarChartBoxLine, RiMapPinLine, RiPulseLine } from "react-icons/ri";
 
 interface INewsPage {
   params: Promise<{
@@ -233,7 +235,7 @@ export default async function NewsDetail(props: INewsPage) {
                       prose-headings:text-gray-900 dark:prose-headings:text-white prose-headings:font-bold
                       prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-p:leading-relaxed
                       prose-a:text-primary dark:prose-a:text-primary-400 prose-a:font-medium
-                      prose-a:no-underline hover:prose-a:underline
+                      prose-a:underline prose-a:underline-offset-2
                       prose-strong:text-gray-900 dark:prose-strong:text-white prose-strong:font-bold
                       prose-img:rounded-lg prose-img:shadow-md prose-img:my-6
                       prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:bg-gray-50 dark:prose-blockquote:bg-gray-800 prose-blockquote:py-3 prose-blockquote:px-5 prose-blockquote:rounded-r-lg
@@ -248,42 +250,31 @@ export default async function NewsDetail(props: INewsPage) {
                     {/* Deprem Bilgileri */}
                     {data?.earthquake && (
                       <div className="mt-10 pt-8 border-t border-gray-200 dark:border-gray-700">
-                        <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-5">
+                        <h2 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-5">
                           Deprem Bilgileri
-                        </h3>
+                        </h2>
                         <EarthquakeDataTableMini earthquake={data?.earthquake} />
-                        {earthquakeUrl && (
-                          <Link
-                            href={earthquakeUrl}
-                            className="inline-flex items-center gap-2 mt-4 text-sm font-medium text-primary hover:underline"
-                          >
-                            Deprem sayfası ve teknik ayrıntılar
-                            <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                          </Link>
-                        )}
-                        {eventProvince && (
-                          <Link
-                            href={generateProvinceLink(eventProvince.region_slug as string)}
-                            className="flex items-center gap-2 mt-2 text-sm font-medium text-primary hover:underline"
-                          >
-                            {eventProvince.province} son depremler
-                            <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                          </Link>
-                        )}
                       </div>
                     )}
 
-                    <AdSlot placement="detail" className="mt-8" />
+                    <LinkRows
+                      className="mt-8"
+                      items={[
+                        !!earthquakeUrl && { href: earthquakeUrl, title: "Deprem sayfası ve teknik ayrıntılar", icon: RiPulseLine },
+                        !!eventProvince && {
+                          href: generateProvinceLink(eventProvince.region_slug as string),
+                          title: `${eventProvince.province} son depremler`,
+                          icon: RiMapPinLine,
+                        },
+                        !!swarmProvinceUrl && {
+                          href: swarmProvinceUrl,
+                          title: "Bölgedeki tüm depremler ve günlük sayılar",
+                          icon: RiBarChartBoxLine,
+                        },
+                      ]}
+                    />
 
-                    {swarmProvinceUrl && (
-                      <Link
-                        href={swarmProvinceUrl}
-                        className="inline-flex items-center gap-2 mt-8 text-sm font-medium text-primary hover:underline"
-                      >
-                        Bölgedeki tüm depremler ve günlük sayılar
-                        <i className="fas fa-arrow-right" aria-hidden="true"></i>
-                      </Link>
-                    )}
+                    <AdSlot placement="detail" className="mt-8" />
                   </div>
 
                   {/* Alt Kısım - Tags ve Share */}

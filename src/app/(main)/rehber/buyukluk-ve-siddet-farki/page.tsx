@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Article, { H2, List, P } from "@/components/elements/article/Article";
+import { PAGES } from "@/components/elements/nav/pages";
 import SeoData from "@/utils/helpers/seo";
 
 const TITLE = "Deprem büyüklüğü ve şiddeti arasındaki fark";
@@ -24,6 +24,7 @@ export default function MagnitudeIntensity() {
       path={PATH}
       updated="2026-12-25"
       category={{ title: "Deprem rehberi", path: "/rehber" }}
+      related={[PAGES.list, PAGES.faults, PAGES.during]}
       sources={[
         { title: "USGS: Büyüklük ve şiddet arasındaki fark (İngilizce)", url: "https://www.usgs.gov/faqs/what-difference-between-magnitude-and-intensity-what-modified-mercalli-intensity-scale" },
         { title: "USGS: Öncü ve artçı depremler (İngilizce)", url: "https://www.usgs.gov/faqs/foreshocks-aftershocks-whats-difference" },
@@ -79,10 +80,6 @@ export default function MagnitudeIntensity() {
         Aynı bölgedeki dizinin en büyüğüne ana deprem, ondan sonra gelen daha küçüklere artçı, öncekilere öncü deprem denir. Bir
         depremin öncü olduğu ancak daha büyüğü gerçekleşince anlaşılır; önceden bilinemez. Artçılar günlerce, büyük depremlerden
         sonra yıllarca sürebilir.
-      </P>
-      <P>
-        <Link className="text-primary hover:underline" href="/depremler">Son depremlerin büyüklüklerine</Link> ya da{" "}
-        <Link className="text-primary hover:underline" href="/fay-hatti-haritasi">fay hattı haritasına</Link> bakabilirsiniz.
       </P>
     </Article>
   );

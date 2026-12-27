@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Article, { H2, List, P } from "@/components/elements/article/Article";
+import { PAGES } from "@/components/elements/nav/pages";
 import ExpertNotes from "@/components/elements/article/ExpertNotes";
 import QuakeMap from "@/components/elements/map/QuakeMap";
 import { fetchMapQuakes } from "@/utils/api/fetchMapQuakes";
@@ -16,7 +17,7 @@ const DESCRIPTION =
 export const generateMetadata = () =>
   SeoData({ title: "Türkiye Fay Hattı Haritası: Hangi İlden Geçiyor?", description: DESCRIPTION, url: "/fay-hatti-haritasi" });
 
-const link = "text-primary hover:underline";
+const link = "text-primary dark:text-primary-400 underline underline-offset-2";
 
 export default async function FaultMapPage() {
   const quakes = await fetchMapQuakes();
@@ -29,6 +30,7 @@ export default async function FaultMapPage() {
       path="/fay-hatti-haritasi"
       updated="2026-12-25"
       wide
+      related={[PAGES.provinces, PAGES.magnitude, PAGES.during]}
       sources={[
         { title: "EFSM20: Avrupa Fay Kaynak Modeli (Basili vd., 2022), CC BY 4.0", url: "https://doi.org/10.13127/efsm20" },
         { title: "MTA Türkiye diri fay haritaları", url: "https://www.mta.gov.tr/hizmetler/harita-hizmetleri-1/diri-fay-haritalari" },
@@ -49,7 +51,7 @@ export default async function FaultMapPage() {
           <div key={zone}>
             <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">{ZONES[zone].title}</h3>
             <P>{ZONES[zone].text}</P>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm leading-8 text-gray-600 dark:text-gray-400">
               {TURKEY_PROVINCES.filter((p) => PROVINCE_ZONE[p.slug] === zone).map((p, i) => (
                 <span key={p.slug}>
                   {i > 0 && ", "}
@@ -94,15 +96,6 @@ export default async function FaultMapPage() {
       </P>
 
       <ExpertNotes />
-
-      <H2>İlgili sayfalar</H2>
-      <List
-        items={[
-          <Link key="1" className={link} href="/depremler/il">İllere göre depremler</Link>,
-          <Link key="2" className={link} href="/rehber/buyukluk-ve-siddet-farki">Büyüklük ve şiddet farkı</Link>,
-          <Link key="3" className={link} href="/rehber/deprem-aninda-ne-yapilmali">Deprem anında ne yapılmalı?</Link>,
-        ]}
-      />
     </Article>
   );
 }

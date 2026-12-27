@@ -1,7 +1,10 @@
 import Link from "next/link";
 import dayjs from "dayjs";
 import "dayjs/locale/tr";
+import { RiArrowLeftLine, RiArrowRightLine } from "react-icons/ri";
 import EarthquakeTable from "@/components/elements/EarthquakeTable";
+import LinkRows from "@/components/elements/nav/LinkRows";
+import { PAGES } from "@/components/elements/nav/pages";
 import StickyAside from "@/components/elements/province/StickyAside";
 import {
   generateEarthquakeLink,
@@ -17,6 +20,12 @@ export const mag = (value?: number | string | null) =>
 export const when = (date?: string | null, format = "D MMMM YYYY HH:mm") =>
   date ? dayjs(date).locale("tr").format(format) : "";
 export const num = (n: number) => n.toLocaleString("tr-TR");
+/** Pazartesisi verilen haftanın kısa adı: "14 – 20 Aralık", "28 Aralık – 3 Ocak". */
+export const weekName = (monday: string) => {
+  const sunday = dayjs(monday).add(6, "day").format("YYYY-MM-DD");
+  const sameMonth = monday.slice(0, 7) === sunday.slice(0, 7);
+  return `${when(monday, sameMonth ? "D" : "D MMMM")} – ${when(sunday, "D MMMM")}`;
+};
 
 const box = "rounded-lg border border-gray-200 dark:border-gray-700 p-4 md:p-5";
 
@@ -163,31 +172,66 @@ export default function ReportBody({ report, chartTitle, chart, listTitle, empty
             </div>
           )}
 
-          <Link href="/depremler/il" className="block text-sm font-semibold text-primary hover:underline">
-            İllere göre depremler <i className="fas fa-arrow-right" aria-hidden="true"></i>
-          </Link>
+          <LinkRows items={[PAGES.provinces]} />
         </StickyAside>
       </div>
     </>
   );
 }
 
-/** Önceki/sonraki dönem bağlantıları. */
-export function PeriodNav({ prev, next, prevLabel, nextLabel }: { prev?: string | null; next?: string | null; prevLabel: string; nextLabel: string }) {
+interface IPeriodNav {
+  prev?: string | null;
+  next?: string | null;
+  prevLabel: string;
+  nextLabel: string;
+  /** Dönemin adı: "Önceki gün", "Sonraki ay". */
+  unit: "gün" | "hafta" | "ay" | "yıl";
+  /** Üst dönem (günün haftası); telefonda sonraki dönem yoksa onun yerine geçer. */
+  parent?: { href: string; title: string; label: string };
+}
+
+const periodCard =
+  "flex h-full min-h-12 flex-col justify-center rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 md:px-4 hover:border-primary dark:hover:border-primary-400 transition-colors";
+const periodSmall = "flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400";
+const periodName = "font-semibold leading-snug text-gray-900 dark:text-white";
+
+/** Önceki/sonraki dönem düğmeleri. */
+export function PeriodNav({ prev, next, prevLabel, nextLabel, unit, parent }: IPeriodNav) {
+  if (!prev && !next && !parent) return null;
+  const arrow = "text-base text-primary dark:text-primary-400";
+
   return (
-    <nav className="flex justify-between gap-4 text-sm font-semibold mb-6" aria-label="Dönemler arasında gezin">
-      {prev ? (
-        <Link href={prev} className="text-primary hover:underline">
-          <i className="fas fa-arrow-left" aria-hidden="true"></i> {prevLabel}
-        </Link>
-      ) : (
-        <span />
-      )}
-      {next && (
-        <Link href={next} className="text-primary hover:underline">
-          {nextLabel} <i className="fas fa-arrow-right" aria-hidden="true"></i>
-        </Link>
-      )}
+    <nav aria-label="Dönemler arasında gezin" className="mb-6">
+      <ul className={`grid grid-cols-2 gap-3 ${parent && next ? "sm:grid-cols-3" : ""}`}>
+        {prev && (
+          <li>
+            <Link href={prev} className={periodCard}>
+              <span className={periodSmall}>
+                <RiArrowLeftLine className={arrow} aria-hidden="true" /> Önceki {unit}
+              </span>
+              <span className={periodName}>{prevLabel}</span>
+            </Link>
+          </li>
+        )}
+        {parent && (
+          <li className={next ? "order-last col-span-2 sm:order-none sm:col-span-1" : ""}>
+            <Link href={parent.href} className={`${periodCard} items-center text-center`}>
+              <span className={periodSmall}>{parent.title}</span>
+              <span className={periodName}>{parent.label}</span>
+            </Link>
+          </li>
+        )}
+        {next && (
+          <li className={prev || parent ? "" : "col-start-2"}>
+            <Link href={next} className={`${periodCard} items-end text-right`}>
+              <span className={periodSmall}>
+                Sonraki {unit} <RiArrowRightLine className={arrow} aria-hidden="true" />
+              </span>
+              <span className={periodName}>{nextLabel}</span>
+            </Link>
+          </li>
+        )}
+      </ul>
     </nav>
   );
 }

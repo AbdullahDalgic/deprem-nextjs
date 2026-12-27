@@ -7,6 +7,8 @@ import RegionPicker from "@/components/elements/province/RegionPicker";
 import { PROVINCE_OPTIONS } from "@/utils/data/turkeyProvinces";
 import DistrictLinks from "@/components/elements/province/DistrictLinks";
 import ProvinceMiniMap from "@/components/elements/province/ProvinceMiniMap";
+import LinkRows from "@/components/elements/nav/LinkRows";
+import { PAGES } from "@/components/elements/nav/pages";
 import { mag, num, when } from "@/components/elements/report/ReportBody";
 import Breadcrumb from "@/components/theme/Breadcrumb";
 import { fetchDetail } from "@/utils/api/fetchDetail";
@@ -176,11 +178,13 @@ export default async function DistrictHub({ params }: IDistrictPage) {
                   ))}
                 </ol>
               </div>
-              <ul className="space-y-2 text-sm font-semibold">
-                <li><Link href={generateProvinceLink(slug)} className="text-primary hover:underline">{province.name} depremleri ve fay hatları</Link></li>
-                <li><Link href="/fay-hatti-haritasi" className="text-primary hover:underline">Türkiye fay hattı haritası</Link></li>
-                <li><Link href="/rehber/deprem-aninda-ne-yapilmali" className="text-primary hover:underline">Deprem anında ne yapılmalı?</Link></li>
-              </ul>
+              <LinkRows
+                items={[
+                  { href: generateProvinceLink(slug), title: `${province.name} depremleri ve fay hatları`, icon: PAGES.provinces.icon },
+                  PAGES.faults,
+                  PAGES.during,
+                ]}
+              />
             </aside>
           </div>
         </div>

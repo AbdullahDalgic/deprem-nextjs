@@ -1,10 +1,11 @@
-import Link from "next/link";
+import ActionLink from "@/components/elements/nav/ActionLink";
+import { PAGES } from "@/components/elements/nav/pages";
 import { HISTORIC_QUAKES, PROVINCE_FAULTS } from "@/utils/data/provinceFaults";
 import { PROVINCE_ZONE, ZONES } from "@/utils/data/tectonics";
 
 const TYPES = ["sağ yanal", "sol yanal", "normal", "ters"];
 const mag = (m: number) => m.toFixed(1).replace(".", ",");
-const link = "text-primary hover:underline";
+const link = "text-primary dark:text-primary-400 underline underline-offset-2";
 
 /** İlin fayları ve 1900'den beri yakınındaki büyük depremler; hepsi kaynaklı veriden yazılır. */
 export default function ProvinceFaults({ slug, name }: { slug: string; name: string }) {
@@ -70,8 +71,9 @@ export default function ProvinceFaults({ slug, name }: { slug: string; name: str
         <a className={link} href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener">USGS deprem kataloğu</a>.
         Büyüklükler AFAD ve Kandilli&apos;nin açıkladığından biraz farklı olabilir. Evinizin yakınındaki faylar için{" "}
         <a className={link} href="https://www.mta.gov.tr/hizmetler/harita-hizmetleri-1/diri-fay-haritalari" target="_blank" rel="noopener">MTA diri fay haritasına</a>{" "}
-        bakın. <Link className={link} href="/fay-hatti-haritasi">Türkiye fay hattı haritası</Link>
+        bakın.
       </p>
+      <ActionLink href={PAGES.faults.href} icon={PAGES.faults.icon} className="mt-4 w-full sm:w-auto">{PAGES.faults.title}</ActionLink>
     </section>
   );
 }

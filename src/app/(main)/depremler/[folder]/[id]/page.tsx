@@ -11,6 +11,7 @@ import EarthquakeDataTableMini from "@/components/elements/earthquake/Earthquake
 import SeoData from "@/utils/helpers/seo";
 import ShareLeftSide from "@/components/elements/share/ShareLeftSide";
 import ShareBottomSide from "@/components/elements/share/ShareBottomSide";
+import LinkRows from "@/components/elements/nav/LinkRows";
 import Breadcrumb from "@/components/theme/Breadcrumb";
 import { notFound } from "next/navigation";
 import {
@@ -34,6 +35,7 @@ import { districtPageOf } from "@/utils/helpers/place";
 import { IEarthquake } from "@/utils/interfaces/earthquakes";
 import Image from "next/image";
 import { PiEyesFill } from "react-icons/pi";
+import { RiCalendarEventLine, RiMapPinLine, RiRoadMapLine } from "react-icons/ri";
 
 interface IEarthquakePage {
   params: Promise<{
@@ -244,46 +246,34 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
                       </Link>
                     )}
 
-                    {district && data.region_slug && (
-                      <Link
-                        href={generateDistrictLink(data.region_slug, district.slug)}
-                        prefetch={false}
-                        className="flex items-center justify-between gap-4 p-4 mb-6 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary transition-colors"
-                      >
-                        <span className="font-semibold text-gray-900 dark:text-white">{district.name} son depremler</span>
-                        <i className="fas fa-arrow-right text-primary" aria-hidden="true"></i>
-                      </Link>
-                    )}
-
-                    {data.province && data.region_slug && (
-                      <Link
-                        href={generateProvinceLink(data.region_slug)}
-                        className="flex items-center justify-between gap-4 p-4 mb-6 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary transition-colors"
-                      >
-                        <span className="font-semibold text-gray-900 dark:text-white">
-                          {data.province} son depremler ve bölge özeti
-                        </span>
-                        <i className="fas fa-arrow-right text-primary" aria-hidden="true"></i>
-                      </Link>
-                    )}
-
-                    <Link
-                      href={generateDailyReportLink(dayjs(data.eventDate).format("YYYY-MM-DD"))}
-                      className="flex items-center justify-between gap-4 p-4 mb-6 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary transition-colors"
-                    >
-                      <span className="font-semibold text-gray-900 dark:text-white">
-                        {dayjs(data.eventDate).format("D MMMM YYYY")} günü tüm depremler
-                      </span>
-                      <i className="fas fa-arrow-right text-primary" aria-hidden="true"></i>
-                    </Link>
-
                     {/* Deprem Bilgileri */}
                     <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
-                      <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-5">
+                      <h2 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-5">
                         Deprem Bilgileri
-                      </h3>
+                      </h2>
                       <EarthquakeDataTableMini earthquake={data} />
                     </div>
+
+                    <LinkRows
+                      className="mt-8"
+                      items={[
+                        !!district && !!data.region_slug && {
+                          href: generateDistrictLink(data.region_slug, district.slug),
+                          title: `${district.name} son depremler`,
+                          icon: RiMapPinLine,
+                        },
+                        !!data.province && !!data.region_slug && {
+                          href: generateProvinceLink(data.region_slug),
+                          title: `${data.province} son depremler ve bölge özeti`,
+                          icon: RiRoadMapLine,
+                        },
+                        {
+                          href: generateDailyReportLink(dayjs(data.eventDate).format("YYYY-MM-DD")),
+                          title: `${dayjs(data.eventDate).format("D MMMM YYYY")} günü tüm depremler`,
+                          icon: RiCalendarEventLine,
+                        },
+                      ]}
+                    />
 
                     {/* Deprem bilgilerinin altında: reklam, bilginin önüne geçmesin. */}
                     <AdSlot placement="detail" className="mt-8" />

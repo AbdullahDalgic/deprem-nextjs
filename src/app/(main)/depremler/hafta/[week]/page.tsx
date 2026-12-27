@@ -4,7 +4,7 @@ import { fetchDetail } from "@/utils/api/fetchDetail";
 import SeoData from "@/utils/helpers/seo";
 import Breadcrumb from "@/components/theme/Breadcrumb";
 import DailyBars from "@/components/elements/province/DailyBars";
-import ReportBody, { mag, num, PeriodNav, when } from "@/components/elements/report/ReportBody";
+import ReportBody, { mag, num, PeriodNav, weekName, when } from "@/components/elements/report/ReportBody";
 import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import {
   absoluteUrl,
@@ -88,8 +88,9 @@ export default async function WeeklyReportPage({ params }: IWeeklyPage) {
           <PeriodNav
             prev={r.prev ? generateWeeklyReportLink(r.prev) : null}
             next={r.next ? generateWeeklyReportLink(r.next) : null}
-            prevLabel="Önceki hafta"
-            nextLabel="Sonraki hafta"
+            prevLabel={r.prev ? weekName(r.prev) : ""}
+            nextLabel={r.next ? weekName(r.next) : ""}
+            unit="hafta"
           />
 
           <ReportBody
@@ -98,10 +99,10 @@ export default async function WeeklyReportPage({ params }: IWeeklyPage) {
             chart={
               <>
                 <DailyBars days={r.days} />
-                <ul className="mt-4 grid grid-cols-2 gap-1 text-sm">
+                <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
                   {r.days.map((d) => (
                     <li key={d.date}>
-                      <Link href={generateDailyReportLink(d.date)} className="text-primary hover:underline">
+                      <Link href={generateDailyReportLink(d.date)} prefetch={false} className="flex min-h-11 items-center justify-center rounded-lg border border-gray-200 dark:border-gray-700 px-2 font-semibold text-gray-900 dark:text-white hover:border-primary hover:text-primary dark:hover:border-primary-400 dark:hover:text-primary-400 transition-colors">
                         {when(d.date, "D MMMM ddd")}
                       </Link>
                     </li>

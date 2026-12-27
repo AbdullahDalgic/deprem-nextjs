@@ -4,6 +4,8 @@ import { RiSearchLine } from "react-icons/ri";
 import { generateSearchLink } from "@/utils/helpers/urls";
 import { IEarthquake } from "@/utils/interfaces/earthquakes";
 import { IPagination } from "@/utils/interfaces/pagination";
+import NavCards from "@/components/elements/nav/NavCards";
+import { PAGES } from "@/components/elements/nav/pages";
 import SearchItem from "./SearchItem";
 import PaginationComponent from "./Pagination";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -107,6 +109,12 @@ const SearchPage = (props: ISearchPage) => {
           </p>
         </div>
       ) : null}
+
+      {!(hasQuery && hasResults) && (
+        <div className="mt-8">
+          <NavCards items={[PAGES.today, PAGES.list, PAGES.provinces, PAGES.news]} label="Önerilen sayfalar" />
+        </div>
+      )}
 
       {/* Pagination */}
       {hasQuery && hasResults && last_page && last_page > 1 && (

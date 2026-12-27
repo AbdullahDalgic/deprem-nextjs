@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import LinkRows from "@/components/elements/nav/LinkRows";
+import { PAGES } from "@/components/elements/nav/pages";
 import SeoData from "@/utils/helpers/seo";
 import { RiHomeLine, RiSearchLine, RiQuestionLine } from "react-icons/ri";
 
@@ -70,32 +72,7 @@ export default function NotFound() {
           <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">
             Popüler Sayfalar
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Link
-              href="/haberler"
-              className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
-            >
-              Haberler
-            </Link>
-            <Link
-              href="/depremler"
-              className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
-            >
-              Depremler
-            </Link>
-            <Link
-              href="/hakkimizda"
-              className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
-            >
-              Hakkımızda
-            </Link>
-            <Link
-              href="/apps"
-              className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
-            >
-              Uygulamalar
-            </Link>
-          </div>
+          <LinkRows items={[PAGES.today, PAGES.list, PAGES.provinces, PAGES.news]} label="Popüler sayfalar" />
         </div>
       </div>
     </div>

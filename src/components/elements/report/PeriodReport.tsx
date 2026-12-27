@@ -86,6 +86,7 @@ export default function PeriodReport({ report: r }: { report: IPeriodReport }) {
             next={r.next ? linkOf(r.type, r.next) : null}
             prevLabel={r.prev ? nameOf(r.type, r.prev) : ""}
             nextLabel={r.next ? nameOf(r.type, r.next) : ""}
+            unit={monthly ? "ay" : "yıl"}
           />
 
           {!monthly && (

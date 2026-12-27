@@ -34,7 +34,7 @@ export default function SwarmBanner({ swarm, locative }: ISwarmBanner) {
       </p>
       <Link
         href={generateNewsLink(swarm.news as any)}
-        className="inline-flex items-center gap-2 mt-3 text-sm font-semibold text-red-700 dark:text-red-400 hover:underline"
+        className="flex sm:inline-flex min-h-11 items-center justify-center gap-2 mt-3 px-5 rounded-lg bg-red-700 hover:bg-red-800 text-sm font-semibold text-white transition-colors"
       >
         Canlı haberi oku <i className="fas fa-arrow-right" aria-hidden="true"></i>
       </Link>

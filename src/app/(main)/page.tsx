@@ -12,6 +12,9 @@ import { unstable_noStore as noStore } from "next/cache";
 import { generateProvinceLink } from "@/utils/helpers/urls";
 import { fetchMapQuakes } from "@/utils/api/fetchMapQuakes";
 import QuakeMap from "@/components/elements/map/QuakeMap";
+import ActionLink from "@/components/elements/nav/ActionLink";
+import NavCards from "@/components/elements/nav/NavCards";
+import { PAGES } from "@/components/elements/nav/pages";
 
 export function generateMetadata() {
   return SeoData({
@@ -30,6 +33,8 @@ const PROVINCE_LINKS = [
   ["van", "Van"], ["mugla", "Muğla"], ["eskisehir", "Eskişehir"], ["sakarya", "Sakarya"],
   ["tekirdag", "Tekirdağ"], ["canakkale", "Çanakkale"], ["duzce", "Düzce"], ["elazig", "Elazığ"],
 ];
+
+const QUICK_LINKS = [PAGES.today, PAGES.week, PAGES.month, PAGES.guide];
 
 export default async function Home() {
   noStore();
@@ -58,17 +63,13 @@ export default async function Home() {
       <section className="py-4 md:py-8 bg-white dark:bg-gray-950">
         <div className="container mx-auto max-w-6xl px-4">
           <EarthquakeTable earthquakes={last_earthquakes} pagination={false} />
-          <div className="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-sm font-semibold">
-            <Link href="/depremler" className="text-primary hover:underline">Tüm deprem listesi</Link>
-            <Link href="/depremler/bugun" className="text-primary hover:underline">Bugün deprem oldu mu?</Link>
-            <Link href="/depremler/hafta" className="text-primary hover:underline">Haftalık özet</Link>
-            <Link href="/depremler/ay" prefetch={false} className="text-primary hover:underline">Aylık rapor</Link>
-          </div>
+          <ActionLink href="/depremler" className="mt-3 mb-6 w-full">Tüm deprem listesi</ActionLink>
+          <NavCards items={QUICK_LINKS} label="Deprem özetleri ve rehber" />
         </div>
       </section>
 
       {/* Harita */}
-      <section className="pb-10 md:pb-12 bg-white dark:bg-gray-950">
+      <section className="pt-6 md:pt-4 pb-10 md:pb-12 bg-white dark:bg-gray-950">
         <div className="container mx-auto max-w-6xl px-4">
           <SectionTitle title="Deprem haritası" link="/fay-hatti-haritasi" linkText="Fay hattı haritası" />
           <QuakeMap earthquakes={mapQuakes} caption={`Son ${mapQuakes.length} depremin merkez üssü.`} />
@@ -98,11 +99,7 @@ export default async function Home() {
       {/* Son Deprem Haberleri Section */}
       <section className="py-12 md:py-16 bg-gray-50 dark:bg-gray-900">
         <div className="container mx-auto max-w-6xl px-4">
-          <SectionTitle
-            title="Son Deprem Haberleri"
-            link="/haberler"
-            linkText="Tüm Haberler"
-          />
+          <SectionTitle title="Son Deprem Haberleri" />
 
           {news && news.length > 0 ? (
             <>

@@ -120,6 +120,20 @@ textarea:focus {
   outline: 0;
 }
 
+/* Dolu düğmelerde yazı, üstteki a:hover rengi yüzünden zeminle aynı renge dönmesin. */
+a.text-white:hover,
+button.text-white:hover {
+  color: #fff;
+}
+
+/* Klavyeyle gezinirken odak görünür olsun; beyaz halka koyu zeminde de ayırt edilir. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--tg-theme-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
 h1,
 h2,
 h3,

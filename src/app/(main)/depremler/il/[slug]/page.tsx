@@ -12,6 +12,8 @@ import Breadcrumb from "@/components/theme/Breadcrumb";
 import EarthquakeTable from "@/components/elements/EarthquakeTable";
 import SwarmBanner from "@/components/elements/province/SwarmBanner";
 import DailyBars from "@/components/elements/province/DailyBars";
+import LinkRows from "@/components/elements/nav/LinkRows";
+import { PAGES } from "@/components/elements/nav/pages";
 import StickyAside from "@/components/elements/province/StickyAside";
 import ProvinceMiniMap from "@/components/elements/province/ProvinceMiniMap";
 import ProvinceFaults from "@/components/elements/province/ProvinceFaults";
@@ -229,7 +231,7 @@ export default async function ProvinceHub({ params }: IProvincePage) {
                     Son 30 günün en büyüğü:{" "}
                     <Link
                       href={generateEarthquakeLink(data.max_30d)}
-                      className="text-primary hover:underline"
+                      className="text-primary dark:text-primary-400 underline underline-offset-2"
                     >
                       {mag(data.max_30d.magnitude)}, {data.max_30d.location} (
                       {when(data.max_30d.eventDate, "D MMMM")})
@@ -294,13 +296,7 @@ export default async function ProvinceHub({ params }: IProvincePage) {
                 </div>
               )}
 
-              <Link
-                href="/depremler/il"
-                className="block text-sm font-semibold text-primary hover:underline"
-              >
-                Diğer iller{" "}
-                <i className="fas fa-arrow-right" aria-hidden="true"></i>
-              </Link>
+              <LinkRows items={[{ ...PAGES.provinces, title: "Diğer iller" }, PAGES.today, PAGES.during]} />
             </StickyAside>
           </div>
         </div>

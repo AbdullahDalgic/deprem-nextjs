@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Article, { H2, List, P } from "@/components/elements/article/Article";
+import { PAGES } from "@/components/elements/nav/pages";
 import SeoData from "@/utils/helpers/seo";
 
 const TITLE = "Deprem anında ne yapılmalı?";
@@ -9,7 +10,7 @@ const PATH = "/rehber/deprem-aninda-ne-yapilmali";
 export const generateMetadata = () =>
   SeoData({ title: "Deprem Anında Ne Yapılmalı? Çök, Kapan, Tutun", description: DESCRIPTION, url: PATH, type: "article" });
 
-const link = "text-primary hover:underline";
+const link = "text-primary dark:text-primary-400 underline underline-offset-2";
 
 export default function DuringQuake() {
   return (
@@ -19,6 +20,7 @@ export default function DuringQuake() {
       path={PATH}
       updated="2026-12-25"
       category={{ title: "Deprem rehberi", path: "/rehber" }}
+      related={[PAGES.kit, PAGES.magnitude, PAGES.today]}
       sources={[
         { title: "AFAD: Deprem anında neler yapmalısınız?", url: "https://www.afad.gov.tr/deprem-aninda-neler-yapmalisiniz" },
         { title: "AFAD: Deprem öncesi, anı ve sonrası alabileceğiniz önlemler", url: "https://www.afad.gov.tr/deprem-oncesi-ani-ve-sonrasi-alabileceginiz-onlemleri-biliyor-musunuz" },

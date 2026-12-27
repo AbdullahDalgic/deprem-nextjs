@@ -1,4 +1,4 @@
-import Link from "next/link";
+import ActionLink from "@/components/elements/nav/ActionLink";
 
 interface ISectionTitle {
   title: string;
@@ -18,14 +18,8 @@ export default function SectionTitle({ title, link, linkText, as: Heading = "h2"
             {title}
           </Heading>
         </div>
-        {linkText && (
-          <Link 
-            href={link || "#"}
-            className="inline-flex items-center gap-2 text-primary hover:text-primary-700 dark:hover:text-primary-400 transition-colors font-semibold group"
-          >
-            <span>{linkText}</span>
-            <i className="far fa-arrow-right group-hover:translate-x-1 transition-transform" />
-          </Link>
+        {link && linkText && (
+          <ActionLink href={link} className="self-start sm:self-auto">{linkText}</ActionLink>
         )}
       </div>
     </div>

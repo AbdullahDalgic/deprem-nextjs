@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NavCards, { INavCard } from "@/components/elements/nav/NavCards";
 import Breadcrumb from "@/components/theme/Breadcrumb";
 import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import { formatTr } from "@/utils/helpers/date";
@@ -18,11 +19,13 @@ interface IArticle {
   sources: ISource[];
   category?: { title: string; path: string };
   wide?: boolean;
+  /** Metnin sonunda önerilen 2-3 sayfa. */
+  related?: INavCard[];
   children: React.ReactNode;
 }
 
 /** Rehber ve bilgi sayfalarının ortak gövdesi: başlık, tarih, metin, kaynaklar ve Article şeması. */
-export default function Article({ title, description, path, updated, sources, category, wide, children }: IArticle) {
+export default function Article({ title, description, path, updated, sources, category, wide, related, children }: IArticle) {
   const pageUrl = absoluteUrl(path);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -57,18 +60,24 @@ export default function Article({ title, description, path, updated, sources, ca
             Son güncelleme: {formatTr(updated, "D MMMM YYYY")}
           </p>
           {children}
+          {related && (
+            <section>
+              <H2>Bunlara da bakın</H2>
+              <NavCards items={related} label="İlgili sayfalar" />
+            </section>
+          )}
           <section className="mt-10 pt-6 border-t border-gray-200 dark:border-gray-800">
             <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">Kaynaklar</h2>
             <ul className="space-y-1 text-sm">
               {sources.map((s) => (
                 <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noopener" className="text-primary hover:underline">{s.title}</a>
+                  <a href={s.url} target="_blank" rel="noopener" className="text-primary dark:text-primary-400 underline underline-offset-2">{s.title}</a>
                 </li>
               ))}
             </ul>
             <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
               Deprem Wiki resmî bir kurum değildir. Acil durumda 112&apos;yi arayın, AFAD&apos;ın açıklamalarını izleyin. Yanlış
-              gördüğünüz bilgiyi <Link href="/iletisim" className="text-primary hover:underline">bize yazın</Link>.
+              gördüğünüz bilgiyi <Link href="/iletisim" className="text-primary dark:text-primary-400 underline underline-offset-2">bize yazın</Link>.
             </p>
           </section>
         </div>

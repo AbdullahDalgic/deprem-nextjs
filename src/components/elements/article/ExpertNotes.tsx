@@ -29,7 +29,7 @@ export default function ExpertNotes() {
           <div key={n.url} className="rounded-lg border border-gray-200 dark:border-gray-700 p-4">
             <h3 className="font-bold text-gray-900 dark:text-white mb-2">{n.who}</h3>
             <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">{n.what}</p>
-            <a href={n.url} target="_blank" rel="noopener" className="text-sm text-primary hover:underline">{n.source}</a>
+            <a href={n.url} target="_blank" rel="noopener" className="text-sm text-primary dark:text-primary-400 underline underline-offset-2">{n.source}</a>
           </div>
         ))}
       </div>

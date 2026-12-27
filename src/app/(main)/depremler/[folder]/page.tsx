@@ -1,12 +1,11 @@
 import { cache } from "react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isoTr } from "@/utils/helpers/date";
 import { fetchDetail } from "@/utils/api/fetchDetail";
 import SeoData from "@/utils/helpers/seo";
 import Breadcrumb from "@/components/theme/Breadcrumb";
 import HourlyBars from "@/components/elements/report/HourlyBars";
-import ReportBody, { mag, num, PeriodNav, when } from "@/components/elements/report/ReportBody";
+import ReportBody, { mag, num, PeriodNav, weekName, when } from "@/components/elements/report/ReportBody";
 import { PUBLISHER, SITE_URL } from "@/utils/constants";
 import {
   absoluteUrl,
@@ -107,6 +106,8 @@ export default async function DailyReportPage({ params }: IDailyPage) {
             next={r.next ? generateDailyReportLink(r.next) : null}
             prevLabel={r.prev ? when(r.prev, "D MMMM") : ""}
             nextLabel={r.next ? when(r.next, "D MMMM") : ""}
+            unit="gün"
+            parent={{ href: generateWeeklyReportLink(r.week), title: isToday ? "Bu haftanın özeti" : "Haftanın özeti", label: weekName(r.week) }}
           />
 
           <ReportBody
@@ -116,12 +117,6 @@ export default async function DailyReportPage({ params }: IDailyPage) {
             listTitle={r.earthquakes.length >= 1000 ? "Depremler (son 1.000)" : "Tüm depremler"}
             emptyText={isToday ? "Bugün henüz deprem kaydedilmedi." : "Bu gün kayıtlı deprem yok."}
           />
-
-          <p className="mt-8 text-sm">
-            <Link href={generateWeeklyReportLink(r.week)} className="font-semibold text-primary hover:underline">
-              Bu haftanın özeti <i className="fas fa-arrow-right" aria-hidden="true"></i>
-            </Link>
-          </p>
         </div>
       </section>
     </>

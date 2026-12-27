@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Article, { H2, List, P } from "@/components/elements/article/Article";
+import { PAGES } from "@/components/elements/nav/pages";
 import SeoData from "@/utils/helpers/seo";
 
 const TITLE = "Deprem çantasında neler olmalı?";
@@ -17,6 +17,7 @@ export default function QuakeBag() {
       path={PATH}
       updated="2026-12-25"
       category={{ title: "Deprem rehberi", path: "/rehber" }}
+      related={[PAGES.during, PAGES.magnitude, PAGES.faults]}
       sources={[
         { title: "AFAD: Afet ve acil durum çantası nasıl hazırlanmalı?", url: "https://www.afad.gov.tr/afet-ve-acil-durum-cantasi-nasil-hazirlanmali" },
         { title: "AFAD: Afet ve acil durum çantası hazırlayın", url: "https://www.afad.gov.tr/afet-ve-acil-durum-cantasi-hazirlayin-basin-bulteni" },
@@ -63,9 +64,6 @@ export default function QuakeBag() {
           "Altı ayda bir açıp su, yiyecek, ilaç ve pillerin tarihine bakın. Saat ya da mevsim değişimi iyi bir hatırlatıcıdır.",
         ]}
       />
-      <P>
-        Çanta hazırsa sıradaki adım: <Link className="text-primary hover:underline" href="/rehber/deprem-aninda-ne-yapilmali">deprem anında ne yapılmalı?</Link>
-      </P>
     </Article>
   );
 }
