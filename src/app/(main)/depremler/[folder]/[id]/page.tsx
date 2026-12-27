@@ -153,15 +153,15 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
 
       <section className="py-6 md:py-8 bg-white dark:bg-gray-950">
         <div className="relative">
-          {/* Sol Sidebar - Share Buttons (Desktop) - Container dışında, absolute */}
-          <div className="hidden xl:block absolute top-0" style={{ left: 'max(1rem, calc((100vw - 1152px) / 2 - 80px))' }}>
-            <div className="sticky top-24">
-              <ShareLeftSide canonical={pageUrl} title={title} />
-            </div>
-          </div>
-
           <div className="container mx-auto max-w-6xl px-4">
-            <div className="grid grid-cols-12 gap-6 lg:gap-8">
+            <div className="relative grid grid-cols-12 gap-6 lg:gap-8">
+              {/* Sol Sidebar - Paylaş düğmeleri: içeriğin soluna bağlı; yanda yer yoksa alttaki düğmeler görünür */}
+              <div className="hidden min-[1400px]:block absolute top-0 right-full mr-4">
+                <div className="sticky top-24">
+                  <ShareLeftSide canonical={pageUrl} title={title} />
+                </div>
+              </div>
+
               {/* Ana İçerik */}
               <main className="col-span-12 lg:col-span-8">
                 <article className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
@@ -313,7 +313,7 @@ export default async function EarthquakeData({ params }: IEarthquakePage) {
                       )}
 
                       {/* Share Buttons (Mobile/Tablet) */}
-                      <div className="lg:hidden">
+                      <div className="min-[1400px]:hidden">
                         <ShareBottomSide canonical={pageUrl} title={title} />
                       </div>
                     </div>

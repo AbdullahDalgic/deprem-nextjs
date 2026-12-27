@@ -7,13 +7,20 @@ import { INews } from "@/utils/interfaces/news";
 import { generateImageUrl, generateNewsLink } from "@/utils/helpers/urls";
 import Image from "next/image";
 
-const LastNewsRightBar = () => {
+const LIMIT = 10;
+
+interface ILastNewsRightBar {
+  /** Açık olan haber; listede tekrar gösterilmez. */
+  excludeId?: number;
+}
+
+const LastNewsRightBar = ({ excludeId }: ILastNewsRightBar) => {
   const [loading, setLoading] = React.useState(true);
   const [news, setNews] = React.useState<INews[]>();
 
   React.useEffect(() => {
     if (loading) {
-      API.get(`/news?limit=10`).then(({ data }) => {
+      API.get(`/news?limit=${LIMIT + 1}`).then(({ data }) => {
         setNews(data?.data);
         setLoading(false);
       });
@@ -51,8 +58,10 @@ const LastNewsRightBar = () => {
       </div>
 
       <div className="divide-y divide-gray-100 dark:divide-gray-700">
-        {news &&
-          news?.map((item, index) => {
+        {news
+          ?.filter((item) => item.id !== excludeId)
+          .slice(0, LIMIT)
+          .map((item, index) => {
             const url = generateNewsLink(item);
             return (
               <Link
