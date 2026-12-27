@@ -37,12 +37,13 @@ interface IProvincePage {
 // generateMetadata ve sayfa aynı isteği paylaşır.
 const getSummary = cache(async (slug: string) => {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
-  return fetchDetail<IProvinceSummary>(`/provinces/${slug}`, (data) => !!data?.province?.slug);
+  return fetchDetail<IProvinceSummary>(`/provinces/${slug}`, (data) => !!data?.province?.slug, true);
 });
 
 const getEarthquakes = cache(async (slug: string) => {
   const { data } = await API.get(`/provinces/${slug}/earthquakes`, {
     params: { limit: 100 },
+    next: { revalidate: 0 },
   });
   return (Array.isArray(data?.data) ? data.data : []) as IEarthquake[];
 });

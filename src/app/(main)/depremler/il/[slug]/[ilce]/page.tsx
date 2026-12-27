@@ -25,7 +25,7 @@ interface IDistrictPage {
 // generateMetadata ve sayfa aynı isteği paylaşır.
 const getDistrict = cache(async (slug: string, ilce: string) => {
   if (!/^[a-z0-9-]+$/.test(slug) || !/^[a-z0-9-]+$/.test(ilce)) return null;
-  return fetchDetail<IDistrictSummary>(`/provinces/${slug}/districts/${ilce}`, (data) => !!data?.district?.slug);
+  return fetchDetail<IDistrictSummary>(`/provinces/${slug}/districts/${ilce}`, (data) => !!data?.district?.slug, true);
 });
 
 export async function generateMetadata({ params }: IDistrictPage) {

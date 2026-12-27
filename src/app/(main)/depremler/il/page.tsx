@@ -17,7 +17,7 @@ export async function generateMetadata() {
 }
 
 export default async function Provinces() {
-  const { data } = await API.get("/provinces");
+  const { data } = await API.get("/provinces", { next: { revalidate: 0 } });
   const provinces: IProvinceListItem[] = Array.isArray(data) ? data : [];
   const active = [...provinces]
     .filter((p) => p.count_30d > 0)
