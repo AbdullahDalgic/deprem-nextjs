@@ -31,7 +31,7 @@ export const earthquakeTitle = (earthquake: IEarthquake) => {
 /** Yalnızca veriden çıkan bilgi. */
 export const earthquakeDescription = (earthquake: IEarthquake) => {
   const date = dayjs(earthquake?.eventDate).locale("tr").format("D MMMM YYYY, HH:mm");
-  return `${date} (TSİ): ${earthquake?.location} merkezli ${magnitudeText(earthquake)} büyüklüğünde deprem. Derinlik ${depthText(earthquake)} km. Kaynak: Kandilli Rasathanesi.`;
+  return `${date} (TSİ): ${earthquake?.location} merkezli ${magnitudeText(earthquake)} büyüklüğünde deprem. Derinlik ${depthText(earthquake)} km. Kaynak: ${earthquake?.provider || "Kandilli Rasathanesi"}.`;
 };
 
 /** Haberi olan depremde haber görseli (harita kartı), yoksa logo. Küçük depremler için görsel üretilmiyor. */

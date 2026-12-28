@@ -17,6 +17,8 @@ export interface INews {
   created_at: string;
   updated_at: string;
   earthquake?: IEarthquake;
+  /** "dunya": dünyadan deprem haberi (depreme bağlı değildir). */
+  category?: string | null;
   /** Deprem dizisinin canlı haberiyse dizi bilgisi (yalnızca haber detayında). */
   swarm?: INewsSwarm | null;
 }

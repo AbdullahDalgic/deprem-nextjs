@@ -41,6 +41,11 @@ const BoxItem = ({ news, lazy }: IBoxItem) => {
           />
         </Link>
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        {news.category === "dunya" && (
+          <span className="absolute top-3 left-3 rounded-full bg-yellow-400 px-3 py-1 text-xs font-bold text-gray-900">
+            Dünyadan
+          </span>
+        )}
       </div>
       <div className="trending__post-content p-5">
         <div className="flex items-center gap-2 mb-3">

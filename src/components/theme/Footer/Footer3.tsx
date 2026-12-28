@@ -40,6 +40,7 @@ const FOOTER_LINKS: { title: string; links: { href: string; label: string }[] }[
       { href: "/depremler/il", label: "İllere göre depremler" },
       { href: "/fay-hatti-haritasi", label: "Fay hattı haritası" },
       { href: "/haberler", label: "Deprem haberleri" },
+      { href: "/haberler/dunya", label: "Dünyadan depremler" },
     ],
   },
   {

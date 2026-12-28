@@ -1,6 +1,7 @@
 "use client";
 import NEXT_API from "@/utils/api/apiConfigNextjs";
 import SectionTitle from "@/components/elements/SectionTitle";
+import Link from "next/link";
 import BoxItem from "@/components/elements/news/BoxItem";
 import { PAGINATION_LIMIT } from "@/utils/constants";
 import { INews } from "@/utils/interfaces/news";
@@ -9,9 +10,16 @@ import { useEffect, useState, useCallback } from "react";
 
 interface INewsSection {
   data: IPagination<INews>;
+  /** Yalnızca dünyadan deprem haberleri. */
+  world?: boolean;
 }
 
-const NewsSection = ({ data }: INewsSection) => {
+const FILTERS = [
+  { href: "/haberler", label: "Tüm haberler", world: false },
+  { href: "/haberler/dunya", label: "Dünyadan", world: true },
+];
+
+const NewsSection = ({ data, world = false }: INewsSection) => {
   const [newsData, setNewsData] = useState<INews[]>(data?.data || []);
   const [params, setParams] = useState<IGetParams>({
     limit: PAGINATION_LIMIT,
@@ -28,7 +36,7 @@ const NewsSection = ({ data }: INewsSection) => {
     setError(null);
 
     try {
-      const url = `/news?page=${params.page + 1}&limit=${params.limit}`;
+      const url = `/news?page=${params.page + 1}&limit=${params.limit}${world ? "&category=dunya" : ""}`;
       const { data: responseData } = await NEXT_API.get(url);
 
       if (responseData?.data && responseData.data.length > 0) {
@@ -44,7 +52,7 @@ const NewsSection = ({ data }: INewsSection) => {
       setIsLoading(false);
       setHasMore(false);
     }
-  }, [isLoading, hasMore, params.page, params.limit]);
+  }, [isLoading, hasMore, params.page, params.limit, world]);
 
   const handleScroll = useCallback(() => {
     if (isLoading || !hasMore) return;
@@ -66,7 +74,24 @@ const NewsSection = ({ data }: INewsSection) => {
   return (
     <section className="py-12 md:py-16 bg-white dark:bg-gray-950">
       <div className="container mx-auto max-w-6xl px-4">
-        <SectionTitle as="h1" title="Son Deprem Haberleri" />
+        <SectionTitle as="h1" title={world ? "Dünyadan Deprem Haberleri" : "Son Deprem Haberleri"} />
+
+        <nav aria-label="Haber türü" className="mt-6 flex flex-wrap gap-2">
+          {FILTERS.map((filter) => (
+            <Link
+              key={filter.href}
+              href={filter.href}
+              aria-current={filter.world === world ? "page" : undefined}
+              className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                filter.world === world
+                  ? "border-primary bg-primary text-white"
+                  : "border-gray-200 bg-white text-gray-700 hover:border-primary hover:text-primary dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
+              }`}
+            >
+              {filter.label}
+            </Link>
+          ))}
+        </nav>
 
         {error && (
           <div className="mb-8 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
